@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "nombre",
-    "namePid": "nombre y PID"
+    "namePid": "nombre y PID",
+    "list": "lista de procesos"
   },
   "noRecordAt": "No hay registros en este momento",
   "earliest": "Registro más antiguo",
@@ -243,15 +244,20 @@
     "latest": "Procesos a las {time} (lo último)",
     "moment": "Procesos a las {time}",
     "range": "Procesos de {range}",
+    "compare": "Inicio y fin de {range}",
     "pid": "PID {pid}",
     "lastSeen": "La última vez que Argus lo vio en ejecución: {mark}",
     "loading": "Leyendo…",
     "modeMoment": "Momento",
     "modeRange": "Intervalo",
+    "modeCompare": "Comparar",
     "columns": "Columnas",
+    "copy": "Copiar lista",
+    "copyTitle": "Copia los procesos de la lista para pegarlos en un archivo de texto o una hoja de cálculo",
     "chooser": {
       "moment": "Columnas de «Momento»",
-      "range": "Columnas de «Intervalo»"
+      "range": "Columnas de «Intervalo»",
+      "compare": "Columnas de «Comparar»"
     },
     "trend": "Minigráficos de tendencia",
     "resetColumns": "Restaurar columnas predeterminadas",
@@ -262,6 +268,7 @@
     },
     "search": "Buscar procesos",
     "emptyRange": "No hay procesos registrados en este intervalo",
+    "emptyCompare": "Solo hay un momento registrado en este intervalo. Selecciona un intervalo más largo para comparar.",
     "netService": "Con permisos estándar, el registro del uso de red por proceso requiere el servicio privilegiado.",
     "live": "Procesos más recientes"
   },
@@ -297,7 +304,17 @@
       "handles": "Identificadores"
     },
     "trend": "Tendencia · {name}",
-    "trendTitle": "Cambio en el intervalo seleccionado, con la lectura de la pista superior"
+    "trendTitle": "Cambio en el intervalo seleccionado, con la lectura de la pista superior",
+    "compare": {
+      "memBefore": "Memoria al inicio",
+      "memAfter": "Memoria al final",
+      "memChange": "Cambio de memoria",
+      "cpuBefore": "CPU al inicio",
+      "cpuAfter": "CPU al final",
+      "cpuChange": "Cambio de CPU",
+      "started": "Iniciado",
+      "seen": "Tiempo registrado entre medias"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -417,5 +434,11 @@
     "full": "El historial no se está guardando: la unidad de la carpeta del historial está llena.",
     "other": "El historial no se está guardando: no se pudo escribir en la carpeta del historial. Consulte el registro de diagnóstico para obtener más detalles.",
     "locate": "Cambiar ubicación"
+  },
+  "fate": {
+    "started": "Iniciados",
+    "passed": "Aparecieron solo entre medias",
+    "gone": "Finalizados o ya no registrados",
+    "kept": "En ejecución en ambos momentos"
   }
 }

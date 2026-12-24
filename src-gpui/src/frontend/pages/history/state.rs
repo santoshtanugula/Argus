@@ -5,7 +5,7 @@ use super::series::{DAY, HOUR, MINUTE, Points, SECOND, min_span};
 use super::transition::{Crossfade, OverlayFade, Reveal, ease_in_out, fade_in};
 use crate::frontend::held::{GivenPoints, Heard};
 use crate::frontend::theme::ease_out as ease;
-use argus_core::history::{HistoryFrame, HistoryTable};
+use argus_core::history::{HistoryComparison, HistoryFrame, HistoryTable};
 use argus_core::watch::WatchView;
 use gpui_kit::gpui::{Bounds, Pixels, Point};
 use serde_json::{Value, json};
@@ -198,11 +198,24 @@ impl FlowWindow {
     }
 }
 
-/// What the process table lists: one moment's processes, or a range's.
+/// What the process table lists: one moment's processes, a range's, or those
+/// at a range's two ends side by side.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum TableMode {
+pub(in crate::frontend) enum TableMode {
     Moment,
     Range,
+    Compare,
+}
+
+impl TableMode {
+    /// Its name in the preferences and the catalogs.
+    pub(super) const fn key(self) -> &'static str {
+        match self {
+            Self::Moment => "moment",
+            Self::Range => "range",
+            Self::Compare => "compare",
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -455,6 +468,8 @@ pub(in crate::frontend) struct HistoryState {
     /// frame is recorded there), or of a range (`history_table`).
     pub(super) frame: Heard<Rc<HistoryFrame>>,
     pub(super) table: Option<Rc<HistoryTable>>,
+    /// The processes at the two ends of a range (`history_compare`).
+    pub(super) compare: Option<Rc<HistoryComparison>>,
     /// The earliest record, for "All".
     pub(super) first: Option<i64>,
     /// A short note over the lanes ("Back to the latest"), and when it shows until.
@@ -881,16 +896,21 @@ impl HistoryState {
         use crate::frontend::answers::Answer;
         self.previous_trends = None;
         match self.mode {
-            TableMode::Moment => {
-                self.table = None;
-                self.ranges_asked.remove(&Answer::HistoryTable);
-            }
-            TableMode::Range => {
+            TableMode::Moment => {}
+            TableMode::Range | TableMode::Compare => {
                 self.trends = None;
                 self.ranges_asked.remove(&Answer::HistoryTrends);
                 self.frame = Heard::NotYet;
                 self.frame_at = None;
             }
+        }
+        if self.mode != TableMode::Range {
+            self.table = None;
+            self.ranges_asked.remove(&Answer::HistoryTable);
+        }
+        if self.mode != TableMode::Compare {
+            self.compare = None;
+            self.ranges_asked.remove(&Answer::HistoryCompare);
         }
         if self
             .points
@@ -949,6 +969,7 @@ impl Default for HistoryState {
             arriving: true,
             frame: Heard::NotYet,
             table: None,
+            compare: None,
             first: None,
             toast: None,
             picker: None,
@@ -1433,6 +1454,14 @@ impl HistoryState {
         true
     }
 
+    /// The table turns to the range just chosen: to its processes, or where
+    /// two ends are compared already, to those of the new range.
+    pub(super) fn list_range(&mut self) {
+        if self.mode != TableMode::Compare {
+            self.mode = TableMode::Range;
+        }
+    }
+
     /// Shows the selection across the lanes; one too narrow widens to the
     /// narrowest window around its middle.
     pub(super) fn zoom_selection(&mut self) {
@@ -1446,7 +1475,7 @@ impl HistoryState {
             b = middle + narrowest / 2;
         }
         self.selection = None;
-        self.mode = TableMode::Range;
+        self.list_range();
         self.set_window(a.max(self.extent.0), b.min(self.extent.1), SLOW);
     }
 
@@ -1740,6 +1769,31 @@ mod tests {
         state.release_unused_answers();
         assert!(request(&mut state, Answer::HistoryTable).is_none());
         assert!(request(&mut state, Answer::HistoryTrends).is_some());
+        assert!(request(&mut state, Answer::HistoryCompare).is_some());
+        state.mode = TableMode::Compare;
+        state.release_unused_answers();
+        assert!(request(&mut state, Answer::HistoryCompare).is_none());
+        assert!(request(&mut state, Answer::HistoryTable).is_some());
+        state.mode = TableMode::Moment;
+        state.release_unused_answers();
+        assert!(request(&mut state, Answer::HistoryCompare).is_some());
+    }
+
+    #[test]
+    fn choosing_another_range_goes_on_comparing() {
+        for (mode, listed) in [
+            (TableMode::Moment, TableMode::Range),
+            (TableMode::Range, TableMode::Range),
+            (TableMode::Compare, TableMode::Compare),
+        ] {
+            let mut state = HistoryState {
+                mode,
+                selection: Some((NOW - MINUTE, NOW)),
+                ..HistoryState::default()
+            };
+            state.zoom_selection();
+            assert_eq!(state.mode, listed);
+        }
     }
 
     #[test]

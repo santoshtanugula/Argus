@@ -293,6 +293,9 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         } => Ok(AppReply::HistoryTable(commands::history_table(
             dir, from, to, trend, points,
         )?)),
+        AppCommand::HistoryCompare { from, to } => Ok(AppReply::HistoryCompare(
+            commands::history_compare(dir, from, to),
+        )),
         AppCommand::HistoryUsage => Ok(AppReply::HistoryUsage(commands::history_usage(host))),
         AppCommand::WatchProcess { action } => Ok(AppReply::WatchProcess(commands::watch_process(
             host, action,

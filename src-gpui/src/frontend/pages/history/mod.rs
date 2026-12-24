@@ -52,8 +52,8 @@ pub(in crate::frontend) enum Command {
     ZoomSelection,
     /// Shows or hides the band from lowest to highest.
     Band,
-    /// The table lists a moment (false) or a range (true).
-    Mode(bool),
+    /// What the table lists: a moment, a range or a range's two ends.
+    Mode(TableMode),
     /// Shows or hides a table column.
     Column(&'static str),
     /// Shows or hides the table's trend column.
@@ -377,6 +377,9 @@ impl HistoryState {
                 at: now,
             },
         );
+        if *cache == Answer::HistoryCompare {
+            return Some(crate::app_command::AppCommand::HistoryCompare { from, to });
+        }
         Some(crate::app_command::AppCommand::HistoryTable {
             from,
             to,
@@ -415,6 +418,15 @@ impl HistoryState {
                 {
                     return false;
                 }
+                self.ranges_asked.remove(cache);
+                true
+            }
+            (PendingCommand::HistoryCompare { from, to }, Some(cache @ Answer::HistoryCompare))
+                if self
+                    .ranges_asked
+                    .get(cache)
+                    .is_none_or(|wanted| wanted.range != (*from, *to)) =>
+            {
                 self.ranges_asked.remove(cache);
                 true
             }
@@ -1518,7 +1530,8 @@ impl Desktop {
             .unwrap_or(end - FRAME)
     }
 
-    /// The range the table lists in range mode: the selection, else the window.
+    /// The range the table lists, or compares the ends of: the selection,
+    /// else the window.
     fn history_table_range(&self) -> (i64, i64) {
         self.perf
             .history
@@ -1561,6 +1574,13 @@ impl Desktop {
                 let trend = self.history_trend_key();
                 let moving = self.perf.history.follow && self.perf.history.selection.is_none();
                 self.history_ask_range(Answer::HistoryTable, range, trend, moving, window, cx);
+            }
+            TableMode::Compare => {
+                let range = self.history_table_range();
+                let moving = self.perf.history.follow && self.perf.history.selection.is_none();
+                // The two ends carry no trend: whichever lane is topmost,
+                // they are asked for once.
+                self.history_ask_range(Answer::HistoryCompare, range, "cpu", moving, window, cx);
             }
         }
         // In moment mode the trend column still shows the window.
@@ -1672,6 +1692,7 @@ impl Desktop {
         }
         self.perf.history.frame = given.frame.clone();
         self.perf.history.table = given.table.as_ref().map(|given| given.table.clone());
+        self.perf.history.compare = given.compare.clone();
         self.perf.history.first = given.range.get().map(|(first, _)| *first);
         if let Some(channels) = given.channels.as_deref().map(readings::channels)
             && channels.len() != self.perf.history.channels.len()
@@ -1701,6 +1722,7 @@ impl Desktop {
                 | PendingCommand::WatchPoints { .. }
                 | PendingCommand::HistoryFrame { .. }
                 | PendingCommand::HistoryTable { .. }
+                | PendingCommand::HistoryCompare { .. }
                 | PendingCommand::Unit("history_channels" | "history_events")
         ) && !(matches!(pending, PendingCommand::Unit("history_range"))
             && cache == Some(&Answer::HistoryRange))
@@ -1944,6 +1966,9 @@ impl Desktop {
                     _ => self.perf.history.table = Some(table),
                 }
             }
+            (PendingCommand::HistoryCompare { .. }, AppReply::HistoryCompare(ends)) => {
+                self.perf.history.compare = Some(Rc::new(ends.clone()));
+            }
             (PendingCommand::Unit("history_range"), AppReply::HistoryRange(range)) => {
                 self.perf.history.first = range.map(|(first, _)| first);
             }
@@ -2067,24 +2092,14 @@ impl Desktop {
                     self.perf.history.band,
                 );
             }
-            Command::Mode(range) => {
-                self.perf.history.mode = if range {
-                    TableMode::Range
-                } else {
-                    TableMode::Moment
-                };
-            }
+            Command::Mode(mode) => self.perf.history.mode = mode,
             Command::Column(key) => self.history_toggle_column(key),
             Command::Trend => {
                 let shown = self.history_trend_shown();
                 self.prefs.set("history.trend", !shown);
             }
             Command::ResetColumns => {
-                let mode = if self.perf.history.mode == TableMode::Range {
-                    "range"
-                } else {
-                    "moment"
-                };
+                let mode = self.perf.history.mode.key();
                 self.prefs
                     .set(&format!("history.columns.{mode}"), Value::Null);
                 self.prefs.set("history.trend", true);
@@ -2232,10 +2247,12 @@ impl Desktop {
         } else {
             self.perf.history.selection = Some((at, at + points.span[index]));
             self.perf.history.pin = None;
-            self.perf.history.mode = TableMode::Range;
         }
         // Off screen: the window moves to it.
         let shown = points.x_time(index, end);
+        if bucket > FRAME {
+            self.perf.history.list_range();
+        }
         let (a, b) = self.perf.history.view;
         if shown < a || shown > b {
             let span = b - a;
@@ -2356,7 +2373,7 @@ impl Desktop {
             "selection": h.selection.map(|(a, b)| [a, b]),
             "tableSelected": h.selected,
             "tableFocused": h.table_focus.as_ref().is_some_and(|focus| focus.is_focused(window)),
-            "mode": if h.mode == TableMode::Range { "range" } else { "moment" },
+            "mode": h.mode.key(),
             "lanes": h.live_lanes().map(|l| json!({"id": l.id, "reading": l.reading, "overlay": l.overlay, "weight": l.weight})).collect::<Vec<_>>(),
             "active": h.active,
             "points": h.points.as_ref().map(|p| json!({"count": p.ts.len(), "bucket": p.bucket, "keys": p.keys})),
@@ -2609,7 +2626,7 @@ impl Desktop {
                         && b > a
                     {
                         self.perf.history.pin = None;
-                        self.perf.history.mode = TableMode::Range;
+                        self.perf.history.list_range();
                     }
                 } else {
                     self.history_click(start, window);
@@ -2680,7 +2697,7 @@ impl Desktop {
             self.perf.history.selection =
                 Some((points.ts[index], points.ts[index] + points.span[index]));
             self.perf.history.pin = None;
-            self.perf.history.mode = TableMode::Range;
+            self.perf.history.list_range();
         }
     }
 
@@ -2748,11 +2765,7 @@ impl Desktop {
     }
 
     fn history_toggle_column(&mut self, key: &'static str) {
-        let mode = if self.perf.history.mode == TableMode::Range {
-            "range"
-        } else {
-            "moment"
-        };
+        let mode = self.perf.history.mode.key();
         let pref = format!("history.columns.{mode}");
         let mut shown = table::shown_columns(
             &self.prefs.get::<Value>(&pref, Value::Null),

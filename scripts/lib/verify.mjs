@@ -62,6 +62,7 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/(row_click|fade|backend|pages\/details|tables\/(delegate|view))\.rs$/, ["process-row-click", "process-copy", "details-peek", "details-fade", "details-leave"]],
   [/^src-gpui\/src\/frontend\/(tables|plain)/, ["table-rows", "list-columns", "column-widths", "column-widths-stable", "column-totals", "process-network-loopback", "process-groups", "startup-tasks"]],
   [/^src-gpui\/src\/frontend\/(tables\/view|scrollbar)\.rs$/, ["empty-list-navigation", "table-scrollbars"]],
+  [/^src-gpui\/src\/frontend\/pages\/history\/table(\.rs$|\/)|^crates\/argus-view-logic\/src\/history_compare\.rs$/, ["history-compare"]],
   [/^src-gpui\/src\/frontend\/(pages\/history\/table|scrollbar)\.rs$/, ["history-table-scroll"]],
   [/^src-gpui\/src\/frontend\/(pages\/history\/(table|mod|bar|state)|pages\/history\/lanes\/header|widgets)\.rs$/, ["history-table-select"]],
   [/^src-gpui\/src\/frontend\/tables\/touch\.rs$/, ["touch-input"]],

@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "name",
-    "namePid": "name and PID"
+    "namePid": "name and PID",
+    "list": "process list"
   },
   "noRecordAt": "No records at this moment",
   "earliest": "Earliest record",
@@ -240,15 +241,20 @@
     "latest": "Processes at {time} (latest)",
     "moment": "Processes at {time}",
     "range": "Processes from {range}",
+    "compare": "Start and end of {range}",
     "pid": "PID {pid}",
     "lastSeen": "When Argus last saw it running: {mark}",
     "loading": "Reading…",
     "modeMoment": "Moment",
     "modeRange": "Range",
+    "modeCompare": "Compare",
     "columns": "Columns",
+    "copy": "Copy list",
+    "copyTitle": "Copy the processes listed here to paste into a text file or a spreadsheet",
     "chooser": {
       "moment": "Columns for “Moment”",
-      "range": "Columns for “Range”"
+      "range": "Columns for “Range”",
+      "compare": "Columns for “Compare”"
     },
     "trend": "Trend sparklines",
     "resetColumns": "Restore default columns",
@@ -258,6 +264,7 @@
     },
     "search": "Search processes",
     "emptyRange": "No processes recorded in this range",
+    "emptyCompare": "Only one moment is recorded in this range. Select a longer range to compare.",
     "netService": "Recording network usage per process with standard permissions requires the privileged service.",
     "live": "Latest processes"
   },
@@ -293,7 +300,17 @@
       "handles": "Handles"
     },
     "trend": "Trend · {name}",
-    "trendTitle": "Change over the selected range, in the reading of the top lane"
+    "trendTitle": "Change over the selected range, in the reading of the top lane",
+    "compare": {
+      "memBefore": "Memory at start",
+      "memAfter": "Memory at end",
+      "memChange": "Memory change",
+      "cpuBefore": "CPU at start",
+      "cpuAfter": "CPU at end",
+      "cpuChange": "CPU change",
+      "started": "Started",
+      "seen": "Time seen in between"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -411,5 +428,11 @@
     "full": "History is not being saved: the drive of the history folder is full.",
     "other": "History is not being saved: writing to the history folder failed. See the diagnostic log for details.",
     "locate": "Change location"
+  },
+  "fate": {
+    "started": "Started",
+    "passed": "Appeared only in between",
+    "gone": "Ended or no longer recorded",
+    "kept": "Running at both moments"
   }
 }

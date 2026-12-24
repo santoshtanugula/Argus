@@ -58,6 +58,10 @@ pub fn history_table(
     app_commands::history_table(&dir.read(), from, to, trend, points)
 }
 
+pub fn history_compare(dir: &HistoryDir, from: i64, to: i64) -> history::HistoryComparison {
+    app_commands::history_compare(&dir.read(), from, to)
+}
+
 pub fn history_usage(app: &Host) -> app_commands::HistoryUsageView {
     let dir = app.history_dir();
     app_commands::history_usage(app.settings(), &history_location(dir))

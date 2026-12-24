@@ -43,6 +43,8 @@ pub(in crate::frontend) enum Answer {
     HistoryChannels,
     HistoryFrame,
     HistoryTable,
+    /// The two ends of a range of the history, compared.
+    HistoryCompare,
     /// The readings under the pointer on the history page.
     HistoryTip,
     /// The history page's overview strip.
@@ -66,7 +68,7 @@ pub(in crate::frontend) enum Answer {
 }
 
 /// The answers without a parameter, each with its name.
-const NAMED: [(Answer, &str); 28] = [
+const NAMED: [(Answer, &str); 29] = [
     (Answer::SmuSample, "smuSample"),
     (Answer::Inspector, "inspector"),
     (Answer::Settings, "settings"),
@@ -92,6 +94,7 @@ const NAMED: [(Answer, &str); 28] = [
     (Answer::HistoryChannels, "historyChannels"),
     (Answer::HistoryFrame, "historyFrame"),
     (Answer::HistoryTable, "historyTable"),
+    (Answer::HistoryCompare, "historyCompare"),
     (Answer::HistoryTip, "historyTip"),
     (Answer::HistoryOverview, "historyOverview"),
     (Answer::HistoryTrends, "historyTrends"),

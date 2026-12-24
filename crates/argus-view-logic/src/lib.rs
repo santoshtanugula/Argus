@@ -19,6 +19,7 @@ pub mod fonts;
 pub mod gpu_usage;
 pub mod hardware_report;
 pub mod heat;
+pub mod history_compare;
 pub mod history_series;
 pub mod inspector;
 pub mod model;

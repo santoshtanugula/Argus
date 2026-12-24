@@ -856,7 +856,7 @@ impl Desktop {
             // table rows stay unchanged until query answers arrive.
             self.redraw_region(regions::RegionKind::Page, window);
             self.refresh_region(regions::RegionKind::HistoryChart, cx);
-            if self.perf.history.mode == state::TableMode::Range
+            if self.perf.history.mode != state::TableMode::Moment
                 || self.history_moment() != before_moment
             {
                 self.refresh_region(regions::RegionKind::HistoryTable, cx);

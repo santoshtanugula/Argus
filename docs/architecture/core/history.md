@@ -25,7 +25,7 @@
 | `encoding.rs`、`minute.rs`、`checkpoints.rs`、`gpu_shares.rs` | 0.8 兼容的 v3/v4 读写、兼容检查点与多显卡进程 GPU 占比编码 |
 | `writer/` | 日文件打开与写入：采样线程暂存、`.tail` 两代轮换、后台 `argus-hist-seal` 封块线程与断尾恢复 |
 | `index/`、`summaries.rs` | 日索引构建、有界 LRU 缓存与空闲回收、解码缓存及 `.tail` 叠加 |
-| `reading.rs`、`series.rs`、`table/`、`events.rs` | 跨日帧/曲线/空档查询、并行区间进程表累计与历史资源事件扫描 |
+| `reading.rs`、`series.rs`、`table/`、`compare.rs`、`events.rs` | 跨日帧/曲线/空档查询、并行区间进程表累计、区间首尾两帧的对比与历史资源事件扫描 |
 | `files.rs`、`maintenance.rs`、`usage.rs`、`directory.rs`、`migration.rs`、`health.rs` | 日文件清理与保留、空间统计、目录迁移、写入健康与跨权限核对（`standard_access.rs`） |
 
 ### 写入与退出

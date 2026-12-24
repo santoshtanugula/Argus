@@ -99,8 +99,23 @@ pub fn table_sorted(
     let _read = maintenance::PUBLICATION
         .read()
         .unwrap_or_else(|e| e.into_inner());
+    query_range(dir, from, to, trend_key, trend_points)
+        .map(|q| list(q, trend_points, sort))
+        .unwrap_or_default()
+}
+
+/// Folds the range's days into a query; none for a range or a point count
+/// that cannot be asked for, or past the query's limits. The caller holds
+/// `maintenance::PUBLICATION`.
+pub(super) fn query_range<'a>(
+    dir: &Path,
+    from: i64,
+    to: i64,
+    trend_key: &'a str,
+    trend_points: usize,
+) -> Option<TableQuery<'a>> {
     if from >= to || trend_points > MAX_POINTS {
-        return HistoryTable::default();
+        return None;
     }
     let mut q = TableQuery::new(from, to, trend_key, trend_points);
     // Days are loaded one after another, or a few ahead for longer ranges,
@@ -113,7 +128,7 @@ pub fn table_sorted(
     };
     if entries.len() >= 4 {
         if !parallel::fold_days(&mut q, &entries, trend_key) {
-            return HistoryTable::default();
+            return None;
         }
     } else {
         for e in &entries {
@@ -122,10 +137,15 @@ pub fn table_sorted(
             };
             q.day(&e.path, e.day, idx);
             if q.exhausted {
-                return HistoryTable::default();
+                return None;
             }
         }
     }
+    Some(q)
+}
+
+/// The query's processes, in `sort`'s order, at most 500.
+pub(super) fn list(q: TableQuery<'_>, trend_points: usize, sort: TableSort) -> HistoryTable {
     let adapters: Vec<Option<&str>> = q.adapters.iter().map(|id| Some(id.as_str())).collect();
     let bytes = |v: f64| (v / 1000.).round() as u64;
     let disk_bytes =

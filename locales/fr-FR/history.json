@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "nom",
-    "namePid": "le nom et le PID"
+    "namePid": "le nom et le PID",
+    "list": "la liste des processus"
   },
   "noRecordAt": "Aucun enregistrement à cet instant",
   "earliest": "Premier enregistrement",
@@ -243,15 +244,20 @@
     "latest": "Processus à {time} (plus récent)",
     "moment": "Processus à {time}",
     "range": "Processus de {range}",
+    "compare": "Début et fin de {range}",
     "pid": "PID {pid}",
     "lastSeen": "La dernière fois qu’Argus l’a vu s’exécuter : {mark}",
     "loading": "Lecture…",
     "modeMoment": "Instant",
     "modeRange": "Plage",
+    "modeCompare": "Comparer",
     "columns": "Colonnes",
+    "copy": "Copier la liste",
+    "copyTitle": "Copier les processus affichés pour les coller dans un fichier texte ou un tableur",
     "chooser": {
       "moment": "Colonnes de « Instant »",
-      "range": "Colonnes de « Plage »"
+      "range": "Colonnes de « Plage »",
+      "compare": "Colonnes de « Comparer »"
     },
     "trend": "Mini-courbes de tendance",
     "resetColumns": "Rétablir les colonnes par défaut",
@@ -262,6 +268,7 @@
     },
     "search": "Rechercher des processus",
     "emptyRange": "Aucun processus enregistré dans cette plage",
+    "emptyCompare": "Un seul instant est enregistré dans cette plage. Sélectionnez une plage plus longue pour comparer.",
     "netService": "Avec des droits standard, l’enregistrement du trafic réseau par processus nécessite le service privilégié.",
     "live": "Processus les plus récents"
   },
@@ -297,7 +304,17 @@
       "handles": "Handles"
     },
     "trend": "Tendance · {name}",
-    "trendTitle": "Évolution sur la plage sélectionnée, selon la mesure de la piste du haut"
+    "trendTitle": "Évolution sur la plage sélectionnée, selon la mesure de la piste du haut",
+    "compare": {
+      "memBefore": "Mémoire au début",
+      "memAfter": "Mémoire à la fin",
+      "memChange": "Écart de mémoire",
+      "cpuBefore": "CPU au début",
+      "cpuAfter": "CPU à la fin",
+      "cpuChange": "Écart de CPU",
+      "started": "Démarrage",
+      "seen": "Durée enregistrée entre-temps"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -417,5 +434,11 @@
     "full": "L’historique n’est pas enregistré : le lecteur du dossier de l’historique est plein.",
     "other": "L’historique n’est pas enregistré : l’écriture dans le dossier de l’historique a échoué. Consultez le journal de diagnostic pour en savoir plus.",
     "locate": "Modifier l’emplacement"
+  },
+  "fate": {
+    "started": "Démarrés entre-temps",
+    "passed": "Apparus seulement entre-temps",
+    "gone": "Terminés ou plus enregistrés",
+    "kept": "Actifs aux deux instants"
   }
 }

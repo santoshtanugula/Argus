@@ -724,6 +724,10 @@ pub enum AppCommand {
         trend: String,
         points: usize,
     },
+    HistoryCompare {
+        from: i64,
+        to: i64,
+    },
     HistoryUsage,
     WatchProcess {
         action: WatchAction,
@@ -891,6 +895,10 @@ pub enum PendingCommand {
         to: i64,
         trend: String,
     },
+    HistoryCompare {
+        from: i64,
+        to: i64,
+    },
     ServiceStartType {
         name: String,
         start_type: StartType,
@@ -908,6 +916,7 @@ impl PendingCommand {
             Self::HistoryPoints { .. } => "history_points",
             Self::HistoryFrame { .. } => "history_frame",
             Self::HistoryTable { .. } => "history_table",
+            Self::HistoryCompare { .. } => "history_compare",
             Self::ServiceStartType { .. } => "set_service_start_type",
         }
     }
@@ -950,6 +959,7 @@ pub enum AppReply {
     HistoryChannels(Vec<history::HistoryChannel>),
     HistoryFrame(Option<history::HistoryFrame>),
     HistoryTable(history::HistoryTable),
+    HistoryCompare(history::HistoryComparison),
     HistoryUsage(argus_app::commands::HistoryUsageView),
     WatchProcess(Option<WatchView>),
     UpdateStatus(UpdateStatus),
@@ -1005,6 +1015,9 @@ impl AppReply {
             }
             Self::HistoryFrame(v) => serde_json::to_value(v).expect("serializable history frame"),
             Self::HistoryTable(v) => serde_json::to_value(v).expect("serializable history table"),
+            Self::HistoryCompare(v) => {
+                serde_json::to_value(v).expect("serializable history comparison")
+            }
             Self::HistoryUsage(v) => serde_json::to_value(v).expect("serializable history usage"),
             Self::WatchProcess(v) => serde_json::to_value(v).expect("serializable watch view"),
             Self::UpdateStatus(v) => serde_json::to_value(v).expect("serializable update status"),
@@ -1134,6 +1147,9 @@ impl AppReply {
             "history_table" => serde_json::from_value(value)
                 .map(Self::HistoryTable)
                 .map_err(|_| decode_err()),
+            "history_compare" => serde_json::from_value(value)
+                .map(Self::HistoryCompare)
+                .map_err(|_| decode_err()),
             "watch_process" => serde_json::from_value(value)
                 .map(Self::WatchProcess)
                 .map_err(|_| decode_err()),
@@ -1236,6 +1252,7 @@ impl AppCommand {
             Self::HistoryChannels { .. } => "history_channels",
             Self::HistoryFrame { .. } => "history_frame",
             Self::HistoryTable { .. } => "history_table",
+            Self::HistoryCompare { .. } => "history_compare",
             Self::HistoryUsage => "history_usage",
             Self::WatchProcess { .. } => "watch_process",
             Self::WatchPoints { .. } => "watch_points",
@@ -1559,6 +1576,10 @@ impl AppCommand {
                 to: *to,
                 trend: trend.clone(),
             },
+            Self::HistoryCompare { from, to } => PendingCommand::HistoryCompare {
+                from: *from,
+                to: *to,
+            },
             Self::SetServiceStartType { name, start_type } => PendingCommand::ServiceStartType {
                 name: name.clone(),
                 start_type: *start_type,
@@ -1665,7 +1686,9 @@ impl AppCommand {
             } => {
                 json!({ "from": from, "to": to, "bucket": bucket, "origin": origin, "keys": keys })
             }
-            Self::HistoryEvents { from, to } | Self::HistoryChannels { from, to } => {
+            Self::HistoryEvents { from, to }
+            | Self::HistoryChannels { from, to }
+            | Self::HistoryCompare { from, to } => {
                 json!({ "from": from, "to": to })
             }
             Self::HistoryFrame { ts } => json!({ "ts": ts }),
@@ -2131,11 +2154,20 @@ mod tests {
             AppReply::from_resolve("history_frame", json!({"ts": 5000, "span": 5000})),
             Ok(AppReply::HistoryFrame(Some(frame))) if frame.ts == 5000 && frame.processes.is_empty()
         ));
+        // A range with one frame has no second end.
+        assert!(matches!(
+            AppReply::from_resolve("history_compare", json!({"before": {"ts": 5000}})),
+            Ok(AppReply::HistoryCompare(ends))
+                if ends.before.as_ref().is_some_and(|frame| frame.ts == 5000)
+                    && ends.after.is_none()
+                    && ends.between.is_empty()
+        ));
         for command in [
             "history_points",
             "watch_points",
             "history_events",
             "history_table",
+            "history_compare",
         ] {
             assert!(
                 AppReply::from_resolve(command, Value::Null).is_err(),

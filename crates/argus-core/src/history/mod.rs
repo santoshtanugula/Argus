@@ -65,6 +65,7 @@ use minute::{MINUTE_MAGIC, MINUTE_MS, MINUTE_VERSION, Minute, V4_MAGIC, V4_VERSI
 
 mod catalog;
 mod checkpoints;
+mod compare;
 mod encoding;
 mod files;
 mod gpu_shares;
@@ -85,6 +86,7 @@ pub mod watch;
 mod writer;
 
 pub use catalog::{HistoryChannel, channels};
+pub use compare::{HistoryComparison, compare};
 pub use files::clear;
 pub use gpu_shares::GpuAdapterUse;
 pub use index::{Gap, index_memory, release_indexes_before, sweep_index_cache};

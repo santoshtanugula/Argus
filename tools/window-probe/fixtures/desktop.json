@@ -650,7 +650,10 @@
         "path": "C:\\Windows\\System32\\smss.exe",
         "description": "Windows 会话管理器",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2602029,
@@ -686,7 +689,10 @@
         "path": "C:\\Windows\\System32\\csrss.exe",
         "description": "客户端服务器运行时进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2758689,
@@ -722,7 +728,10 @@
         "path": "C:\\Windows\\System32\\wininit.exe",
         "description": "Windows 启动应用程序",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 966093,
@@ -758,7 +767,10 @@
         "path": "C:\\Windows\\System32\\services.exe",
         "description": "服务和控制器应用",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 158031,
@@ -794,7 +806,10 @@
         "path": "C:\\Windows\\System32\\lsass.exe",
         "description": "Local Security Authority Process",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3130820,
@@ -830,7 +845,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 414363,
@@ -866,7 +884,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0.38290146975712885,
         "cpuTime": 1695274.5802939513,
@@ -902,7 +923,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3545805,
@@ -938,7 +962,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1022809,
@@ -974,7 +1001,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2110786,
@@ -1010,7 +1040,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2764119,
@@ -1046,7 +1079,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 617632,
@@ -1082,7 +1118,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0.40319753140530473,
         "cpuTime": 1026510.639506281,
@@ -1118,7 +1157,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 508762,
@@ -1154,7 +1196,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1642565,
@@ -1190,7 +1235,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1675878,
@@ -1226,7 +1274,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3109621,
@@ -1262,7 +1313,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1501066,
@@ -1298,7 +1352,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2291412,
@@ -1334,7 +1391,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 323188,
@@ -1370,7 +1430,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1139413,
@@ -1406,7 +1469,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2002032,
@@ -1442,7 +1508,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2630754,
@@ -1478,7 +1547,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3028972,
@@ -1514,7 +1586,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2367404,
@@ -1550,7 +1625,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 328077,
@@ -1586,7 +1664,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1764057,
@@ -1622,7 +1703,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0.20356356332439968,
         "cpuTime": 3528524.712712665,
@@ -1658,7 +1742,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2747684,
@@ -1694,7 +1781,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1349184,
@@ -1730,7 +1820,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 465434,
@@ -1766,7 +1859,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3242452,
@@ -1802,7 +1898,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1357913,
@@ -1838,7 +1937,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1629822,
@@ -1874,7 +1976,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2869598,
@@ -1910,7 +2015,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 913871,
@@ -1946,7 +2054,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2496543,
@@ -1982,7 +2093,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2114926,
@@ -2018,7 +2132,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3476903,
@@ -2054,7 +2171,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1899131,
@@ -2090,7 +2210,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 555961,
@@ -2126,7 +2249,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1571060,
@@ -2162,7 +2288,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2681177,
@@ -2198,7 +2327,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1755208,
@@ -2234,7 +2366,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2369952,
@@ -2270,7 +2405,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1774576,
@@ -2306,7 +2444,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 3214343,
@@ -2342,7 +2483,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1374890,
@@ -2378,7 +2522,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0.44095643743241497,
         "cpuTime": 2365714.1912874863,
@@ -2414,7 +2561,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2371783,
@@ -2450,7 +2600,10 @@
         "path": "C:\\Windows\\System32\\svchost.exe",
         "description": "Windows 服务主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2283353,
@@ -2486,7 +2639,10 @@
         "path": "C:\\Windows\\System32\\dwm.exe",
         "description": "桌面窗口管理器",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 1.9541844306816973,
         "cpuTime": 636886.8368861363,
@@ -2529,7 +2685,10 @@
         "path": "C:\\Windows\\explorer.exe",
         "description": "Windows 资源管理器",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0.31783947562412507,
         "cpuTime": 2353623.5678951247,
@@ -2567,7 +2726,10 @@
         "path": "C:\\Windows\\SystemApps\\SearchHost.exe",
         "description": "搜索",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2680932,
@@ -2602,7 +2764,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 1.042209258468502,
         "cpuTime": 961664.4418516937,
@@ -2644,7 +2809,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.049311117192352365,
         "cpuTime": 709184.8622234385,
@@ -2679,7 +2847,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.07389414662879383,
         "cpuTime": 231615.77882932575,
@@ -2714,7 +2885,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.035136361592002154,
         "cpuTime": 2221925.0272723185,
@@ -2749,7 +2923,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 3.675273410725936,
         "cpuTime": 1693274.0546821451,
@@ -2791,7 +2968,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.07059376572795527,
         "cpuTime": 927536.1187531456,
@@ -2826,7 +3006,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.0362731445137999,
         "cpuTime": 3289084.2546289028,
@@ -2861,7 +3044,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 3.4881048832081487,
         "cpuTime": 1837395.6209766415,
@@ -2896,7 +3082,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.06575867137117847,
         "cpuTime": 2673353.1517342743,
@@ -2931,7 +3120,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.0546215279841836,
         "cpuTime": 179625.92430559683,
@@ -2966,7 +3158,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.04428092939094871,
         "cpuTime": 3470194.856185878,
@@ -3001,7 +3196,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 2.4383081160687534,
         "cpuTime": 1546905.6616232137,
@@ -3036,7 +3234,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.05062334875454652,
         "cpuTime": 131351.12466975092,
@@ -3071,7 +3272,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.04242408898475109,
         "cpuTime": 962742.484817797,
@@ -3106,7 +3310,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.03502965385259868,
         "cpuTime": 2929085.0059307707,
@@ -3141,7 +3348,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 3.1884322923126116,
         "cpuTime": 1488569.6864584626,
@@ -3176,7 +3386,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.06847354369821856,
         "cpuTime": 3026751.69470874,
@@ -3211,7 +3424,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.04011955958282545,
         "cpuTime": 3301336.0239119167,
@@ -3246,7 +3462,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.04610216066587039,
         "cpuTime": 2095502.2204321332,
@@ -3281,7 +3500,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.05007885036596696,
         "cpuTime": 1574980.0157700733,
@@ -3316,7 +3538,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 0.04904968614232341,
         "cpuTime": 1598700.8099372284,
@@ -3351,7 +3576,10 @@
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "description": "Google Chrome",
         "company": "Google LLC",
-        "signature": { "state": "embedded", "signer": "Google LLC" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Google LLC"
+        },
         "icon": null,
         "cpu": 4.666045136524419,
         "cpuTime": 911529.2090273049,
@@ -3386,7 +3614,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.640783504798096,
         "cpuTime": 1437112.1567009597,
@@ -3428,7 +3659,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.2863471822385047,
         "cpuTime": 455612.2694364477,
@@ -3463,7 +3697,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.16762305520380066,
         "cpuTime": 748480.5246110407,
@@ -3498,7 +3735,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.13267218352777452,
         "cpuTime": 340712.5344367056,
@@ -3533,7 +3773,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.2010315241038316,
         "cpuTime": 3452859.2063048207,
@@ -3568,7 +3811,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.2019957871522441,
         "cpuTime": 3056619.3991574305,
@@ -3603,7 +3849,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.27271583112345577,
         "cpuTime": 2647306.543166225,
@@ -3638,7 +3887,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.14733658328503269,
         "cpuTime": 1214832.467316657,
@@ -3673,7 +3925,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.13648693350161514,
         "cpuTime": 549398.2973867003,
@@ -3708,7 +3963,10 @@
         "path": "C:\\Users\\me\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
         "description": "Visual Studio Code",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.278442084406575,
         "cpuTime": 1483010.6884168813,
@@ -3743,7 +4001,9 @@
         "path": "C:\\Program Files\\App\\rust-analyzer.exe",
         "description": "rust-analyzer",
         "company": null,
-        "signature": { "state": "unsigned" },
+        "signature": {
+          "state": "unsigned"
+        },
         "icon": null,
         "cpu": 4.387083011999213,
         "cpuTime": 686167.4166023999,
@@ -3778,7 +4038,10 @@
         "path": "C:\\Program Files\\App\\node.exe",
         "description": "Node.js JavaScript Runtime",
         "company": "Node.js",
-        "signature": { "state": "embedded", "signer": "OpenJS Foundation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "OpenJS Foundation"
+        },
         "icon": null,
         "cpu": 0.7268447510665819,
         "cpuTime": 201238.3689502133,
@@ -3813,7 +4076,9 @@
         "path": "C:\\Program Files\\App\\cargo.exe",
         "description": "cargo",
         "company": null,
-        "signature": { "state": "unsigned" },
+        "signature": {
+          "state": "unsigned"
+        },
         "icon": null,
         "cpu": 0.5003384205956877,
         "cpuTime": 3025682.067684119,
@@ -3848,7 +4113,9 @@
         "path": "C:\\Program Files\\App\\rustc.exe",
         "description": "rustc",
         "company": null,
-        "signature": { "state": "unsigned" },
+        "signature": {
+          "state": "unsigned"
+        },
         "icon": null,
         "cpu": 25.46718603255581,
         "cpuTime": 331914.43720651115,
@@ -3883,7 +4150,9 @@
         "path": "C:\\Program Files\\App\\rustc.exe",
         "description": "rustc",
         "company": null,
-        "signature": { "state": "unsigned" },
+        "signature": {
+          "state": "unsigned"
+        },
         "icon": null,
         "cpu": 14.330076093424104,
         "cpuTime": 1317231.015218685,
@@ -3918,7 +4187,10 @@
         "path": "C:\\Program Files\\App\\QQ.exe",
         "description": "QQ",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0.19218713845347324,
         "cpuTime": 355110.4374276907,
@@ -3953,7 +4225,10 @@
         "path": "C:\\Program Files\\App\\QQ.exe",
         "description": "QQ",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 29779,
@@ -3988,7 +4263,10 @@
         "path": "C:\\Program Files\\App\\QQ.exe",
         "description": "QQ",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1780140,
@@ -4023,7 +4301,10 @@
         "path": "C:\\Program Files\\App\\QQ.exe",
         "description": "QQ",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1323277,
@@ -4058,7 +4339,10 @@
         "path": "C:\\Program Files\\App\\Weixin.exe",
         "description": "微信",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0.17103489482910822,
         "cpuTime": 2471513.206978966,
@@ -4093,7 +4377,10 @@
         "path": "C:\\Program Files\\App\\WeChatAppEx.exe",
         "description": "WeChatAppEx",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1943406,
@@ -4128,7 +4415,10 @@
         "path": "C:\\Program Files\\App\\WeChatAppEx.exe",
         "description": "WeChatAppEx",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 804966,
@@ -4163,7 +4453,10 @@
         "path": "C:\\Program Files\\App\\WeChatAppEx.exe",
         "description": "WeChatAppEx",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 2382111,
@@ -4198,7 +4491,10 @@
         "path": "C:\\Program Files\\App\\WeChatAppEx.exe",
         "description": "WeChatAppEx",
         "company": "Tencent",
-        "signature": { "state": "embedded", "signer": "Tencent Technology (Shenzhen) Company Limited" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Tencent Technology (Shenzhen) Company Limited"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1541625,
@@ -4233,7 +4529,10 @@
         "path": "C:\\Program Files\\App\\steam.exe",
         "description": "Steam",
         "company": "Valve Corporation",
-        "signature": { "state": "embedded", "signer": "Valve Corp." },
+        "signature": {
+          "state": "embedded",
+          "signer": "Valve Corp."
+        },
         "icon": null,
         "cpu": 0.1050353296052248,
         "cpuTime": 747503.0070659211,
@@ -4269,7 +4568,10 @@
         "path": "C:\\Program Files\\App\\steamwebhelper.exe",
         "description": "Steam Client WebHelper",
         "company": "Valve Corporation",
-        "signature": { "state": "embedded", "signer": "Valve Corp." },
+        "signature": {
+          "state": "embedded",
+          "signer": "Valve Corp."
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1360483,
@@ -4304,7 +4606,10 @@
         "path": "C:\\Program Files\\App\\steamwebhelper.exe",
         "description": "Steam Client WebHelper",
         "company": "Valve Corporation",
-        "signature": { "state": "embedded", "signer": "Valve Corp." },
+        "signature": {
+          "state": "embedded",
+          "signer": "Valve Corp."
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 66824,
@@ -4339,7 +4644,10 @@
         "path": "C:\\Program Files\\App\\steamwebhelper.exe",
         "description": "Steam Client WebHelper",
         "company": "Valve Corporation",
-        "signature": { "state": "embedded", "signer": "Valve Corp." },
+        "signature": {
+          "state": "embedded",
+          "signer": "Valve Corp."
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1483639,
@@ -4374,7 +4682,10 @@
         "path": "C:\\Program Files\\App\\steamwebhelper.exe",
         "description": "Steam Client WebHelper",
         "company": "Valve Corporation",
-        "signature": { "state": "embedded", "signer": "Valve Corp." },
+        "signature": {
+          "state": "embedded",
+          "signer": "Valve Corp."
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 207483,
@@ -4409,7 +4720,10 @@
         "path": "C:\\Program Files\\App\\steamwebhelper.exe",
         "description": "Steam Client WebHelper",
         "company": "Valve Corporation",
-        "signature": { "state": "embedded", "signer": "Valve Corp." },
+        "signature": {
+          "state": "embedded",
+          "signer": "Valve Corp."
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1021773,
@@ -4480,7 +4794,10 @@
         "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\Runtime\\msedgewebview2.exe",
         "description": "Microsoft Edge WebView2",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 94528,
@@ -4525,7 +4842,10 @@
         "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\Runtime\\msedgewebview2.exe",
         "description": "Microsoft Edge WebView2",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0.6403516773500301,
         "cpuTime": 1603090.07033547,
@@ -4570,7 +4890,10 @@
         "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\Runtime\\msedgewebview2.exe",
         "description": "Microsoft Edge WebView2",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1166454,
@@ -4622,7 +4945,10 @@
         "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\Runtime\\msedgewebview2.exe",
         "description": "Microsoft Edge WebView2",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 821766,
@@ -4667,7 +4993,10 @@
         "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\Runtime\\msedgewebview2.exe",
         "description": "Microsoft Edge WebView2",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1472629,
@@ -4712,7 +5041,10 @@
         "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\Runtime\\msedgewebview2.exe",
         "description": "Microsoft Edge WebView2",
         "company": "Microsoft Corporation",
-        "signature": { "state": "embedded", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1971957,
@@ -4755,7 +5087,10 @@
         "path": "C:\\Program Files\\App\\Spotify.exe",
         "description": "Spotify",
         "company": "Spotify Ltd",
-        "signature": { "state": "embedded", "signer": "Spotify AB" },
+        "signature": {
+          "state": "embedded",
+          "signer": "Spotify AB"
+        },
         "icon": null,
         "cpu": 0.5821061342920892,
         "cpuTime": 2132653.4212268586,
@@ -4790,7 +5125,10 @@
         "path": "C:\\Program Files\\App\\Everything.exe",
         "description": "Everything",
         "company": "voidtools",
-        "signature": { "state": "embedded", "signer": "voidtools" },
+        "signature": {
+          "state": "embedded",
+          "signer": "voidtools"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1571045,
@@ -4827,7 +5165,10 @@
         "path": "C:\\Program Files\\App\\Calculator.exe",
         "description": "计算器",
         "company": "Microsoft Corporation",
-        "signature": { "state": "package", "signer": "Microsoft Corporation" },
+        "signature": {
+          "state": "package",
+          "signer": "Microsoft Corporation"
+        },
         "icon": null,
         "cpu": 0,
         "cpuTime": 1997707,
@@ -4862,7 +5203,10 @@
         "path": "C:\\Program Files\\App\\conhost.exe",
         "description": "控制台窗口主进程",
         "company": "Microsoft Corporation",
-        "signature": { "state": "catalog", "signer": "Microsoft Windows" },
+        "signature": {
+          "state": "catalog",
+          "signer": "Microsoft Windows"
+        },
         "icon": null,
         "cpu": 0.43102621764528354,
         "cpuTime": 2109717.2052435293,
@@ -4903,15 +5247,52 @@
     "processNetwork": true,
     "localNetwork": "accessDenied",
     "windows": [
-      { "pid": 12602, "handle": 330242, "title": "main.rs - contoso-app - Visual Studio Code" },
-      { "pid": 9220, "handle": 197654, "title": "Contoso 产品文档 - Google Chrome" },
-      { "pid": 8844, "handle": 65832, "title": "下载 - 文件资源管理器" },
-      { "pid": 8844, "handle": 131410, "title": "文档 - 文件资源管理器" },
-      { "pid": 14332, "handle": 459012, "title": "QQ" },
-      { "pid": 14869, "handle": 524550, "title": "微信" },
-      { "pid": 15612, "handle": 590086, "title": "Steam" },
-      { "pid": 16071, "handle": 655622, "title": "Argus" },
-      { "pid": 17962, "handle": 721158, "title": "Spotify", "hungSince": 1792731823090 }
+      {
+        "pid": 12602,
+        "handle": 330242,
+        "title": "main.rs - contoso-app - Visual Studio Code"
+      },
+      {
+        "pid": 9220,
+        "handle": 197654,
+        "title": "Contoso 产品文档 - Google Chrome"
+      },
+      {
+        "pid": 8844,
+        "handle": 65832,
+        "title": "下载 - 文件资源管理器"
+      },
+      {
+        "pid": 8844,
+        "handle": 131410,
+        "title": "文档 - 文件资源管理器"
+      },
+      {
+        "pid": 14332,
+        "handle": 459012,
+        "title": "QQ"
+      },
+      {
+        "pid": 14869,
+        "handle": 524550,
+        "title": "微信"
+      },
+      {
+        "pid": 15612,
+        "handle": 590086,
+        "title": "Steam"
+      },
+      {
+        "pid": 16071,
+        "handle": 655622,
+        "title": "Argus"
+      },
+      {
+        "pid": 17962,
+        "handle": 721158,
+        "title": "Spotify",
+        "hungSince": 1792731823090
+      }
     ]
   },
   "settings": {
@@ -18330,5 +18711,787 @@
   "historyRange": [
     1792141465090,
     1792731865090
-  ]
+  ],
+  "historyCompare": {
+    "before": {
+      "ts": 1792731565000,
+      "span": 5000,
+      "processes": [
+        {
+          "name": "System",
+          "pid": 4,
+          "cpu": 0.012,
+          "mem": 88336,
+          "io": 22143.293238638133,
+          "gpu": 0,
+          "net": 5535.823309659533,
+          "createTime": 1792721065090,
+          "diskRead": 12179,
+          "diskWrite": 4429,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.004,
+          "threads": 8,
+          "handles": 220
+        },
+        {
+          "name": "Memory Compression",
+          "pid": 837,
+          "cpu": 0,
+          "mem": 776588855,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792721005090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0,
+          "threads": 15,
+          "handles": 351
+        },
+        {
+          "name": "dwm.exe",
+          "pid": 8606,
+          "cpu": 0.049,
+          "mem": 121998512,
+          "io": 0,
+          "gpu": 0.22143293238638134,
+          "net": 0,
+          "createTime": 1792720945090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0.22143293238638134,
+          "gpuMem": 213909504,
+          "power": 0.029,
+          "threads": 22,
+          "handles": 482
+        },
+        {
+          "name": "explorer.exe",
+          "pid": 8844,
+          "cpu": 0.013,
+          "mem": 296897476,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720885090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.004,
+          "threads": 29,
+          "handles": 613
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9220,
+          "cpu": 0.097,
+          "mem": 483207736,
+          "io": 33214.9398579572,
+          "gpu": 0.33214939857957204,
+          "net": 8303.7349644893,
+          "createTime": 1792720825090,
+          "diskRead": 18268,
+          "diskWrite": 6643,
+          "gpuUntold": 0.33214939857957204,
+          "gpuMem": 239075328,
+          "power": 0.033,
+          "threads": 36,
+          "handles": 744
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9346,
+          "cpu": 0.004,
+          "mem": 415584720,
+          "io": 22143.293238638133,
+          "gpu": 0,
+          "net": 5535.823309659533,
+          "createTime": 1792720765090,
+          "diskRead": 12179,
+          "diskWrite": 4429,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.001,
+          "threads": 43,
+          "handles": 875
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9591,
+          "cpu": 0.274,
+          "mem": 259620247,
+          "io": 0,
+          "gpu": 0.498224097869358,
+          "net": 0,
+          "createTime": 1792720705090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0.498224097869358,
+          "gpuMem": 264241152,
+          "power": 0.079,
+          "threads": 50,
+          "handles": 1006
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9596,
+          "cpu": 0.003,
+          "mem": 375960165,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720645090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.001,
+          "threads": 57,
+          "handles": 1137
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9930,
+          "cpu": 0.146,
+          "mem": 219471388,
+          "io": 22143.293238638133,
+          "gpu": 0,
+          "net": 5535.823309659533,
+          "createTime": 1792720585090,
+          "diskRead": 12179,
+          "diskWrite": 4429,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.026,
+          "threads": 64,
+          "handles": 1268
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 10578,
+          "cpu": 0.003,
+          "mem": 350406411,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720525090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.001,
+          "threads": 11,
+          "handles": 1399
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 10598,
+          "cpu": 0.272,
+          "mem": 302501069,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720465090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.046,
+          "threads": 18,
+          "handles": 1530
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 11241,
+          "cpu": 0.124,
+          "mem": 360634014,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720405090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.024,
+          "threads": 25,
+          "handles": 1661
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21400,
+          "createTime": 1792721065090,
+          "cpu": 3.311,
+          "mem": 531825412,
+          "io": 2642411.52,
+          "gpu": 3.3600000000000003,
+          "net": 201600,
+          "diskRead": 1453326,
+          "diskWrite": 528482,
+          "gpuUntold": 3.3600000000000003,
+          "gpuMem": 339738624,
+          "power": 1.042,
+          "threads": 32,
+          "handles": 1792
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21452,
+          "createTime": 1792721155090,
+          "cpu": 1.809,
+          "mem": 289082636,
+          "io": 1006632.96,
+          "gpu": 1.2800000000000002,
+          "net": 76800,
+          "diskRead": 553648,
+          "diskWrite": 201327,
+          "gpuUntold": 1.2800000000000002,
+          "gpuMem": 352321536,
+          "power": 0.397,
+          "threads": 39,
+          "handles": 1923
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21508,
+          "createTime": 1792721245090,
+          "cpu": 0.95,
+          "mem": 207663721,
+          "io": 566231.04,
+          "gpu": 0.7200000000000001,
+          "net": 43200,
+          "diskRead": 311427,
+          "diskWrite": 113246,
+          "gpuUntold": 0.7200000000000001,
+          "gpuMem": 364904448,
+          "power": 0.223,
+          "threads": 46,
+          "handles": 2054
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21733,
+          "createTime": 1792721335090,
+          "cpu": 0.504,
+          "mem": 137185391,
+          "io": 251658.24,
+          "gpu": 0.32000000000000006,
+          "net": 19200,
+          "diskRead": 138412,
+          "diskWrite": 50332,
+          "gpuUntold": 0.32000000000000006,
+          "gpuMem": 377487360,
+          "power": 0.099,
+          "threads": 53,
+          "handles": 2185
+        },
+        {
+          "name": "Code.exe",
+          "pid": 15120,
+          "createTime": 1792721425090,
+          "cpu": 3.315,
+          "mem": 467110749,
+          "io": 1761607.68,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 968884,
+          "diskWrite": 352322,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.56,
+          "threads": 60,
+          "handles": 2316
+        },
+        {
+          "name": "Code.exe",
+          "pid": 15188,
+          "createTime": 1792721515090,
+          "cpu": 0.978,
+          "mem": 220260318,
+          "io": 440401.92,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 242221,
+          "diskWrite": 88080,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.14,
+          "threads": 67,
+          "handles": 2447
+        },
+        {
+          "name": "Steam.exe",
+          "pid": 7710,
+          "createTime": 1792721875090,
+          "cpu": 0.426,
+          "mem": 173953428,
+          "io": 251658.24,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 138412,
+          "diskWrite": 50332,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.08,
+          "threads": 35,
+          "handles": 571
+        },
+        {
+          "name": "ContosoSetup.exe",
+          "pid": 26610,
+          "createTime": 1792731501000,
+          "cpu": 7.4,
+          "mem": 373293056
+        },
+        {
+          "name": "MSBuild.exe",
+          "pid": 26940,
+          "createTime": 1792731437000,
+          "cpu": 3.1,
+          "mem": 438304768
+        }
+      ]
+    },
+    "after": {
+      "ts": 1792731860000,
+      "span": 5000,
+      "processes": [
+        {
+          "name": "System",
+          "pid": 4,
+          "cpu": 0.022143293238638135,
+          "mem": 104858,
+          "io": 22143.293238638133,
+          "gpu": 0,
+          "net": 5535.823309659533,
+          "createTime": 1792721065090,
+          "diskRead": 12179,
+          "diskWrite": 4429,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.004,
+          "threads": 8,
+          "handles": 220
+        },
+        {
+          "name": "Memory Compression",
+          "pid": 837,
+          "cpu": 0,
+          "mem": 817889280,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792721005090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0,
+          "threads": 15,
+          "handles": 351
+        },
+        {
+          "name": "dwm.exe",
+          "pid": 8606,
+          "cpu": 0.07750152633523347,
+          "mem": 146800640,
+          "io": 0,
+          "gpu": 0.22143293238638134,
+          "net": 0,
+          "createTime": 1792720945090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0.22143293238638134,
+          "gpuMem": 213909504,
+          "power": 0.029,
+          "threads": 22,
+          "handles": 482
+        },
+        {
+          "name": "explorer.exe",
+          "pid": 8844,
+          "cpu": 0.022143293238638135,
+          "mem": 335544320,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720885090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.004,
+          "threads": 29,
+          "handles": 613
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9220,
+          "cpu": 0.0664298797159144,
+          "mem": 440401920,
+          "io": 33214.9398579572,
+          "gpu": 0.33214939857957204,
+          "net": 8303.7349644893,
+          "createTime": 1792720825090,
+          "diskRead": 18268,
+          "diskWrite": 6643,
+          "gpuUntold": 0.33214939857957204,
+          "gpuMem": 239075328,
+          "power": 0.033,
+          "threads": 36,
+          "handles": 744
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9346,
+          "cpu": 0.002767911654829767,
+          "mem": 424250633,
+          "io": 22143.293238638133,
+          "gpu": 0,
+          "net": 5535.823309659533,
+          "createTime": 1792720765090,
+          "diskRead": 12179,
+          "diskWrite": 4429,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.001,
+          "threads": 43,
+          "handles": 875
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9591,
+          "cpu": 0.2458649687068396,
+          "mem": 272325358,
+          "io": 0,
+          "gpu": 0.498224097869358,
+          "net": 0,
+          "createTime": 1792720705090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0.498224097869358,
+          "gpuMem": 264241152,
+          "power": 0.079,
+          "threads": 50,
+          "handles": 1006
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9596,
+          "cpu": 0.002767911654829767,
+          "mem": 394127968,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720645090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.001,
+          "threads": 57,
+          "handles": 1137
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 9930,
+          "cpu": 0.1303263083822074,
+          "mem": 235505510,
+          "io": 22143.293238638133,
+          "gpu": 0,
+          "net": 5535.823309659533,
+          "createTime": 1792720585090,
+          "diskRead": 12179,
+          "diskWrite": 4429,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.026,
+          "threads": 64,
+          "handles": 1268
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 10578,
+          "cpu": 0.002767911654829767,
+          "mem": 340055639,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720525090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.001,
+          "threads": 11,
+          "handles": 1399
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 10598,
+          "cpu": 0.228445165521465,
+          "mem": 345377830,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720465090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.046,
+          "threads": 18,
+          "handles": 1530
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 11241,
+          "cpu": 0.11786068467664909,
+          "mem": 382622341,
+          "io": 0,
+          "gpu": 0,
+          "net": 0,
+          "createTime": 1792720405090,
+          "diskRead": 0,
+          "diskWrite": 0,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.024,
+          "threads": 25,
+          "handles": 1661
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21400,
+          "createTime": 1792721065090,
+          "cpu": 4.2,
+          "mem": 641728512,
+          "io": 2642411.52,
+          "gpu": 3.3600000000000003,
+          "net": 201600,
+          "diskRead": 1453326,
+          "diskWrite": 528482,
+          "gpuUntold": 3.3600000000000003,
+          "gpuMem": 339738624,
+          "power": 1.042,
+          "threads": 32,
+          "handles": 1792
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21452,
+          "createTime": 1792721155090,
+          "cpu": 1.6,
+          "mem": 297795584,
+          "io": 1006632.96,
+          "gpu": 1.2800000000000002,
+          "net": 76800,
+          "diskRead": 553648,
+          "diskWrite": 201327,
+          "gpuUntold": 1.2800000000000002,
+          "gpuMem": 352321536,
+          "power": 0.397,
+          "threads": 39,
+          "handles": 1923
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21508,
+          "createTime": 1792721245090,
+          "cpu": 0.9,
+          "mem": 207618048,
+          "io": 566231.04,
+          "gpu": 0.7200000000000001,
+          "net": 43200,
+          "diskRead": 311427,
+          "diskWrite": 113246,
+          "gpuUntold": 0.7200000000000001,
+          "gpuMem": 364904448,
+          "power": 0.223,
+          "threads": 46,
+          "handles": 2054
+        },
+        {
+          "name": "chrome.exe",
+          "pid": 21733,
+          "createTime": 1792721335090,
+          "cpu": 0.4,
+          "mem": 138412032,
+          "io": 251658.24,
+          "gpu": 0.32000000000000006,
+          "net": 19200,
+          "diskRead": 138412,
+          "diskWrite": 50332,
+          "gpuUntold": 0.32000000000000006,
+          "gpuMem": 377487360,
+          "power": 0.099,
+          "threads": 53,
+          "handles": 2185
+        },
+        {
+          "name": "Code.exe",
+          "pid": 15120,
+          "createTime": 1792721425090,
+          "cpu": 2.8,
+          "mem": 488636416,
+          "io": 1761607.68,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 968884,
+          "diskWrite": 352322,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.56,
+          "threads": 60,
+          "handles": 2316
+        },
+        {
+          "name": "Code.exe",
+          "pid": 15188,
+          "createTime": 1792721515090,
+          "cpu": 0.7,
+          "mem": 263192576,
+          "io": 440401.92,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 242221,
+          "diskWrite": 88080,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.14,
+          "threads": 67,
+          "handles": 2447
+        },
+        {
+          "name": "msedgewebview2.exe",
+          "pid": 9820,
+          "createTime": 1792731698000,
+          "cpu": 0.3,
+          "mem": 100663296,
+          "io": 188743.68,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 103809,
+          "diskWrite": 37749,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.06,
+          "threads": 14,
+          "handles": 2578
+        },
+        {
+          "name": "msedgewebview2.exe",
+          "pid": 9876,
+          "createTime": 1792731721000,
+          "cpu": 0.2,
+          "mem": 77594624,
+          "io": 125829.12,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 69206,
+          "diskWrite": 25166,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.04,
+          "threads": 21,
+          "handles": 309
+        },
+        {
+          "name": "rustc.exe",
+          "pid": 30212,
+          "createTime": 1792731744000,
+          "cpu": 11.5,
+          "mem": 1268776960,
+          "io": 7235174.399999999,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 3979346,
+          "diskWrite": 1447035,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 2.3,
+          "threads": 28,
+          "handles": 440
+        },
+        {
+          "name": "Steam.exe",
+          "pid": 7710,
+          "createTime": 1792721875090,
+          "cpu": 0.4,
+          "mem": 197132288,
+          "io": 251658.24,
+          "gpu": 0,
+          "net": 0,
+          "diskRead": 138412,
+          "diskWrite": 50332,
+          "gpuUntold": 0,
+          "gpuMem": null,
+          "power": 0.08,
+          "threads": 35,
+          "handles": 571
+        }
+      ]
+    },
+    "between": [
+      {
+        "name": "git.exe",
+        "pid": 28104,
+        "createTime": 1792731625000,
+        "cpu": 1.5,
+        "cpuMax": 4,
+        "mem": 12582912,
+        "seen": 5000,
+        "first": 1792731625000,
+        "last": 1792731630000
+      },
+      {
+        "name": "git.exe",
+        "pid": 28220,
+        "createTime": 1792731660000,
+        "cpu": 1.5,
+        "cpuMax": 4,
+        "mem": 22020096,
+        "seen": 5000,
+        "first": 1792731660000,
+        "last": 1792731665000
+      },
+      {
+        "name": "ContosoUpdateCheck.exe",
+        "pid": 28316,
+        "createTime": 1792731695000,
+        "cpu": 1.5,
+        "cpuMax": 4,
+        "mem": 31457280,
+        "seen": 15000,
+        "first": 1792731695000,
+        "last": 1792731710000
+      },
+      {
+        "name": "conhost.exe",
+        "pid": 28452,
+        "createTime": 1792731730000,
+        "cpu": 1.5,
+        "cpuMax": 4,
+        "mem": 40894464,
+        "seen": 10000,
+        "first": 1792731730000,
+        "last": 1792731740000
+      },
+      {
+        "name": "conhost.exe",
+        "pid": 28468,
+        "createTime": 1792731765000,
+        "cpu": 1.5,
+        "cpuMax": 4,
+        "mem": 50331648,
+        "seen": 5000,
+        "first": 1792731765000,
+        "last": 1792731770000
+      }
+    ]
+  }
 }

@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "名前",
-    "namePid": "名前と PID"
+    "namePid": "名前と PID",
+    "list": "プロセスの一覧"
   },
   "noRecordAt": "この時刻の記録はありません",
   "earliest": "最も古い記録",
@@ -231,21 +232,27 @@
     "latest": "最新 {time} のプロセス",
     "moment": "{time} のプロセス",
     "range": "{range} のプロセス",
+    "compare": "{range} の始めと終わりの比較",
     "pid": "PID {pid}",
     "lastSeen": "Argus が最後に実行を確認したとき：{mark}",
     "loading": "読み取り中…",
     "modeMoment": "この時点",
     "modeRange": "範囲",
+    "modeCompare": "比較",
     "columns": "列",
+    "copy": "一覧をコピー",
+    "copyTitle": "表示中のプロセスをコピーし、テキストファイルや表計算ソフトに貼り付けられます",
     "chooser": {
       "moment": "「この時点」に表示する列",
-      "range": "「範囲」に表示する列"
+      "range": "「範囲」に表示する列",
+      "compare": "「比較」に表示する列"
     },
     "trend": "傾向のミニグラフ",
     "resetColumns": "既定の列に戻す",
     "rest": "ほか {count} 個のプロセス",
     "search": "プロセスを検索",
     "emptyRange": "この範囲にプロセスの記録はありません",
+    "emptyCompare": "この範囲には 1 時点の記録しかありません。比較するには、より長い範囲を選択してください。",
     "netService": "標準ユーザー権限でプロセスごとのネットワーク使用量を記録するには、特権サービスが必要です。",
     "live": "最新のプロセス"
   },
@@ -281,7 +288,17 @@
       "handles": "ハンドル"
     },
     "trend": "傾向 · {name}",
-    "trendTitle": "選択した範囲での変化 (最上部のレーンと同じ読み取り値)"
+    "trendTitle": "選択した範囲での変化 (最上部のレーンと同じ読み取り値)",
+    "compare": {
+      "memBefore": "開始時のメモリ",
+      "memAfter": "終了時のメモリ",
+      "memChange": "メモリの変化",
+      "cpuBefore": "開始時の CPU",
+      "cpuAfter": "終了時の CPU",
+      "cpuChange": "CPU の変化",
+      "started": "起動時刻",
+      "seen": "途中の記録時間"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -393,5 +410,11 @@
     "full": "履歴を保存できません：保存場所のドライブの空き領域が不足しています。",
     "other": "履歴を保存できません：保存場所への書き込みに失敗しました。詳細は診断ログを参照してください。",
     "locate": "保存場所を変更"
+  },
+  "fate": {
+    "started": "この間に開始",
+    "passed": "途中にだけ現れたもの",
+    "gone": "終了したか記録されなくなったもの",
+    "kept": "両時点で実行中"
   }
 }

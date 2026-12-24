@@ -31,7 +31,7 @@ use argus_app::commands::{AppInfo, HistoryUsageView};
 use argus_app::config::{BuildKind, build_kind};
 use argus_core::connections::Connection;
 use argus_core::history::{
-    HistoryChannel, HistoryEvents, HistoryFrame, HistorySeries, HistoryTable,
+    HistoryChannel, HistoryComparison, HistoryEvents, HistoryFrame, HistorySeries, HistoryTable,
 };
 use argus_core::services::ServiceInfo;
 use argus_core::startup::StartupItem;
@@ -92,6 +92,7 @@ enum Entry {
     HistoryChannels(Vec<HistoryChannel>),
     HistoryFrame(Option<HistoryFrame>),
     HistoryTable(GivenTable),
+    HistoryCompare(HistoryComparison),
     HistoryRange(Option<(i64, i64)>),
 }
 
@@ -292,6 +293,7 @@ fn answer(answer: Answer, given: &Value) -> Result<Entry, Refused> {
                 table: Rc::new(read.table),
             })
         }),
+        Answer::HistoryCompare => read(given).map(|(ends, _)| Entry::HistoryCompare(ends)),
         Answer::HistoryRange => read(given).map(|(range, _)| Entry::HistoryRange(range)),
         // Asked for one moment, lane or range (see the module's note).
         Answer::HistoryTip
@@ -358,6 +360,9 @@ impl Desktop {
                 self.held.history_given.frame = frame.map(Rc::new).into();
             }
             Entry::HistoryTable(table) => self.held.history_given.table = Some(table),
+            Entry::HistoryCompare(ends) => {
+                self.held.history_given.compare = Some(Rc::new(ends));
+            }
             Entry::HistoryRange(range) => self.held.history_given.range = range.into(),
         }
         Ok(())
@@ -508,6 +513,18 @@ mod tests {
         assert_eq!(table.table.recorded, 30_000);
         assert_eq!(table.table.processes[0].trend, [Some(1.), None]);
         assert_eq!(table.table.processes[0].net, None);
+        // A range's two ends, one of which may hold no record.
+        let ends = json!({
+            "before": {"ts": 1000, "processes": [{"name": "a.exe", "pid": 4}]},
+            "after": null,
+            "between": [{"name": "b.exe", "pid": 8, "seen": 5000}],
+        });
+        let Ok(Entry::HistoryCompare(ends)) = entry("historyCompare", &ends) else {
+            panic!("the comparison is taken");
+        };
+        assert_eq!(ends.before.unwrap().processes[0].pid, 4);
+        assert!(ends.after.is_none());
+        assert_eq!(ends.between[0].seen, 5000);
         // That no frame is recorded at a moment, and that nothing is
         // recorded at all, are answers.
         assert!(matches!(

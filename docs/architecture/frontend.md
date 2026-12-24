@@ -11,7 +11,7 @@
 - `columns` 的列定义与列偏好（`ProcessColumn`）
 - `visibility` 的系统进程筛选规则、`featured` 的关注进程匹配、`search_fold` 与 `type_ahead` 的列表搜索和直接键入，以及 `selection` 的多选（Ctrl、Shift 与全选）
 - `section_search`（设置页与组件页的分组和设置项搜索）与 `inspector`（进程检查页签与导出格式）
-- `history_series`（历史曲线分桶）与 `taskbar_layout`（任务栏监控排版）
+- `history_compare`（两个历史时刻之间进程的去向）、`history_series`（历史曲线分桶）与 `taskbar_layout`（任务栏监控排版）
 - `rate_scale`（磁盘、网络吞吐量图表的纵轴上限和单位标签）
 - `disk_health_sheet`（磁盘健康评估与多表响应式 `Sheet` 布局求解）
 - `monitor_projection`（桌面监控、任务栏监控与设备列表共用的仪表、曲线与设备键投影，以及读数在任务栏上的名称）与 `heat`（读数的偏高与严重等级及其持续判定）
@@ -53,7 +53,7 @@
 
 宿主的回答以 `answers.rs` 的 `Answer` 为名，保存在 `held.rs` 的 `Held` 中：每一项是宿主回答它所用的类型，界面直接读取字段，`Heard` 区分尚未回答、回答为空与已有内容。服务、启动项与连接三个列表另在 `NetworkLists`。同一枚举也标识在途的请求（`Desktop::awaits`），按进程和按磁盘的回答各带自己的参数。界面自己的状态不放在这里：进程观察与历史迁移的状态在 `PerformanceState`，模拟快照下代替剪贴板、导出文件与磁盘读取标记的记录在 `FixtureTrace`。
 
-历史页针对当前窗口的查询（曲线点、通道、某一时刻的进程、某一范围的进程表、记录范围）与提问时的窗口有关，回答连同所问的窗口由页面自己保存在 `HistoryState`，同样是宿主回答所用的类型；`Held` 只保存范围选择器的逐小时数据与事件。模拟快照没有提问的过程，它给出的这几项连同各自的窗口放在 `Held::history_given`，由页面取用。
+历史页针对当前窗口的查询（曲线点、通道、某一时刻的进程、某一范围的进程表及其首尾的对比、记录范围）与提问时的窗口有关。回答连同所问的窗口由页面自己保存在 `HistoryState`，同样是宿主回答所用的类型；`Held` 只保存范围选择器的逐小时数据与事件。模拟快照没有提问的过程，它给出的这几项连同各自的窗口放在 `Held::history_given`，由页面取用。
 
 模拟快照文件与 `data` 测试控制经 `fixture.rs` 按宿主回答类型强类型解码后从 `Held::keep` 进入界面（规则见[数据与命令](../development/gpui/test-controls.md#数据与命令)）。
 

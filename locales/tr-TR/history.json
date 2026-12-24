@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "Ad",
-    "namePid": "Ad ve PID"
+    "namePid": "Ad ve PID",
+    "list": "İşlem listesi"
   },
   "noRecordAt": "Bu anda kayıt yok",
   "earliest": "En eski kayıt",
@@ -240,15 +241,20 @@
     "latest": "{time} anındaki işlemler (en son)",
     "moment": "{time} anındaki işlemler",
     "range": "{range} aralığındaki işlemler",
+    "compare": "{range} aralığının başı ve sonu",
     "pid": "PID {pid}",
     "lastSeen": "Argus son çalışırken gördüğünde: {mark}",
     "loading": "Okunuyor…",
     "modeMoment": "An",
     "modeRange": "Aralık",
+    "modeCompare": "Karşılaştır",
     "columns": "Sütunlar",
+    "copy": "Listeyi kopyala",
+    "copyTitle": "Listelenen işlemleri bir metin dosyasına veya elektronik tabloya yapıştırmak için kopyala",
     "chooser": {
       "moment": "“An” sütunları",
-      "range": "“Aralık” sütunları"
+      "range": "“Aralık” sütunları",
+      "compare": "“Karşılaştır” sütunları"
     },
     "trend": "Eğilim minik grafikleri",
     "resetColumns": "Varsayılan sütunları geri yükle",
@@ -258,6 +264,7 @@
     },
     "search": "İşlem ara",
     "emptyRange": "Bu aralıkta kaydedilmiş işlem yok",
+    "emptyCompare": "Bu aralıkta yalnızca bir an kaydedilmiş. Karşılaştırmak için daha uzun bir aralık seçin.",
     "netService": "Standart izinlerle işlem başına ağ kullanımını kaydetmek için ayrıcalıklı hizmet gerekir.",
     "live": "En son işlemler"
   },
@@ -293,7 +300,17 @@
       "handles": "Tanıtıcılar"
     },
     "trend": "Eğilim · {name}",
-    "trendTitle": "Seçilen aralıktaki değişim, en üst şeridin değeriyle"
+    "trendTitle": "Seçilen aralıktaki değişim, en üst şeridin değeriyle",
+    "compare": {
+      "memBefore": "Baştaki bellek",
+      "memAfter": "Sondaki bellek",
+      "memChange": "Bellek değişimi",
+      "cpuBefore": "Baştaki CPU",
+      "cpuAfter": "Sondaki CPU",
+      "cpuChange": "CPU değişimi",
+      "started": "Başlangıç",
+      "seen": "Arada kaydedilen süre"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -411,5 +428,11 @@
     "full": "Geçmiş kaydedilmiyor: geçmiş klasörünün bulunduğu sürücü dolu.",
     "other": "Geçmiş kaydedilmiyor: geçmiş klasörüne yazılamadı. Ayrıntılar için tanılama günlüğüne bakın.",
     "locate": "Konumu değiştir"
+  },
+  "fate": {
+    "started": "Başlatılanlar",
+    "passed": "Yalnızca arada görünenler",
+    "gone": "Sona eren veya artık kaydedilmeyenler",
+    "kept": "Her iki anda da çalışanlar"
   }
 }

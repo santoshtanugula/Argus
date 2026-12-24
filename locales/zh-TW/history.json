@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "名稱",
-    "namePid": "名稱與 PID"
+    "namePid": "名稱與 PID",
+    "list": "處理程序清單"
   },
   "noRecordAt": "該時刻無記錄",
   "earliest": "最早的記錄",
@@ -231,21 +232,27 @@
     "latest": "最新 {time} 的處理程序",
     "moment": "{time} 的處理程序",
     "range": "{range} 的處理程序",
+    "compare": "對比 {range} 的首尾",
     "pid": "PID {pid}",
     "lastSeen": "Argus 上次看到此程式執行時：{mark}",
     "loading": "正在讀取…",
     "modeMoment": "此刻",
     "modeRange": "區間",
+    "modeCompare": "對比",
     "columns": "欄",
+    "copy": "複製清單",
+    "copyTitle": "複製表中列出的處理程序，可貼到文字檔或試算表",
     "chooser": {
       "moment": "「此刻」顯示的欄",
-      "range": "「區間」顯示的欄"
+      "range": "「區間」顯示的欄",
+      "compare": "「對比」顯示的欄"
     },
     "trend": "趨勢迷你曲線",
     "resetColumns": "還原預設欄",
     "rest": "其餘 {count} 個處理程序",
     "search": "搜尋處理程序",
     "emptyRange": "此範圍內暫無處理程序記錄",
+    "emptyCompare": "此範圍內只有一個時刻的記錄，請選擇更長的範圍進行對比",
     "netService": "標準權限下需啟用特殊權限服務，才能記錄各處理程序的網路用量。",
     "live": "最新的處理程序"
   },
@@ -281,7 +288,17 @@
       "handles": "控制代碼"
     },
     "trend": "趨勢 · {name}",
-    "trendTitle": "所選範圍內的變化，讀數與最上方的軌道一致"
+    "trendTitle": "所選範圍內的變化，讀數與最上方的軌道一致",
+    "compare": {
+      "memBefore": "記憶體（起）",
+      "memAfter": "記憶體（止）",
+      "memChange": "記憶體變化",
+      "cpuBefore": "CPU（起）",
+      "cpuAfter": "CPU（止）",
+      "cpuChange": "CPU 變化",
+      "started": "啟動時間",
+      "seen": "中途記錄時長"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -393,5 +410,11 @@
     "full": "歷程記錄未能儲存：儲存位置所在的磁碟空間不足。",
     "other": "歷程記錄未能儲存：寫入儲存位置時發生錯誤，詳情見診斷記錄檔。",
     "locate": "變更儲存位置"
+  },
+  "fate": {
+    "started": "區間內啟動",
+    "passed": "僅在區間中途出現",
+    "gone": "已結束或不再有記錄",
+    "kept": "首尾均在執行"
   }
 }

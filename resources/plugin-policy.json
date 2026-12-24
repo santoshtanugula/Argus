@@ -257,6 +257,7 @@
     "history.duration.",
     "history.earliest",
     "history.error.",
+    "history.fate.",
     "history.gap.",
     "history.group.",
     "history.instanceUnavailable",

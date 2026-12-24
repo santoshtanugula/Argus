@@ -93,13 +93,20 @@ sort_columns! {
 }
 sort_columns! {
     /// A column the history page's process table is ordered by: every
-    /// column it shows (`history::table`'s `MOMENT` and `RANGE`).
+    /// column it shows (`history::table`'s `MOMENT`, `RANGE` and `COMPARE`).
     HistorySort in "history" {
         Name = "name", "name";
         Pid = "pid", "pid";
         Cpu = "cpu", "cpu";
         CpuMax = "cpuMax", "cpuMax";
+        CpuBefore = "cpuBefore", "cpuBefore";
+        CpuAfter = "cpuAfter", "cpuAfter";
+        CpuChange = "cpuChange", "cpuChange";
         Mem = "mem", "mem";
+        MemBefore = "memBefore", "memBefore";
+        MemAfter = "memAfter", "memAfter";
+        MemChange = "memChange", "memChange";
+        Started = "started", "started";
         Disk = "disk", "disk";
         DiskRead = "diskRead", "diskRead";
         DiskWrite = "diskWrite", "diskWrite";

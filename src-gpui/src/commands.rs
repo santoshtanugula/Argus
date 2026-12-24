@@ -23,9 +23,9 @@ use argus_service::{Operation, Reply, Routed};
 
 pub use dispatch::{OnMain, execute, execute_on_main};
 pub use history::{
-    clear_history, history_channels, history_events, history_frame, history_move, history_open_dir,
-    history_points, history_range, history_reset_dir, history_table, history_usage,
-    set_history_enabled, set_history_options, watch_points, watch_process,
+    clear_history, history_channels, history_compare, history_events, history_frame, history_move,
+    history_open_dir, history_points, history_range, history_reset_dir, history_table,
+    history_usage, set_history_enabled, set_history_options, watch_points, watch_process,
 };
 pub use process::{
     app_info, control_process_window, create_dump, debug_process, desktop_shell, disk_details,
@@ -489,6 +489,19 @@ mod tests {
             .unwrap()
             .into_value()["recorded"],
             10_000
+        );
+        // The two frames hold no processes: there is nothing to compare.
+        assert_eq!(
+            execute(
+                &host,
+                AppCommand::HistoryCompare {
+                    from: base,
+                    to: base + 10_000,
+                }
+            )
+            .unwrap()
+            .into_value(),
+            json!({"before": null, "after": null, "between": []})
         );
         let usage = execute(&host, AppCommand::HistoryUsage)
             .unwrap()

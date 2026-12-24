@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "Name",
-    "namePid": "Name und PID"
+    "namePid": "Name und PID",
+    "list": "Prozessliste"
   },
   "noRecordAt": "Keine Aufzeichnung für diesen Zeitpunkt",
   "earliest": "Frühester Datensatz",
@@ -240,15 +241,20 @@
     "latest": "Prozesse um {time} (neueste)",
     "moment": "Prozesse um {time}",
     "range": "Prozesse {range}",
+    "compare": "Beginn und Ende von {range}",
     "pid": "PID {pid}",
     "lastSeen": "Als Argus es zuletzt laufen sah: {mark}",
     "loading": "Wird gelesen…",
     "modeMoment": "Zeitpunkt",
     "modeRange": "Bereich",
+    "modeCompare": "Vergleich",
     "columns": "Spalten",
+    "copy": "Liste kopieren",
+    "copyTitle": "Die aufgeführten Prozesse kopieren, um sie in eine Textdatei oder Tabelle einzufügen",
     "chooser": {
       "moment": "Spalten für „Zeitpunkt“",
-      "range": "Spalten für „Bereich“"
+      "range": "Spalten für „Bereich“",
+      "compare": "Spalten für „Vergleich“"
     },
     "trend": "Verlaufskurven",
     "resetColumns": "Standardspalten wiederherstellen",
@@ -258,6 +264,7 @@
     },
     "search": "Prozesse suchen",
     "emptyRange": "In diesem Bereich sind keine Prozesse aufgezeichnet",
+    "emptyCompare": "In diesem Bereich ist nur ein Zeitpunkt aufgezeichnet. Wählen Sie zum Vergleichen einen längeren Bereich.",
     "netService": "Mit Standardrechten wird zum Aufzeichnen der Netzwerknutzung pro Prozess der privilegierte Dienst benötigt.",
     "live": "Neueste Prozesse"
   },
@@ -293,7 +300,17 @@
       "handles": "Handles"
     },
     "trend": "Verlauf · {name}",
-    "trendTitle": "Verlauf im gewählten Bereich, mit dem Wert der obersten Spur"
+    "trendTitle": "Verlauf im gewählten Bereich, mit dem Wert der obersten Spur",
+    "compare": {
+      "memBefore": "Arbeitsspeicher (Beginn)",
+      "memAfter": "Arbeitsspeicher (Ende)",
+      "memChange": "Arbeitsspeicher (Änderung)",
+      "cpuBefore": "CPU (Beginn)",
+      "cpuAfter": "CPU (Ende)",
+      "cpuChange": "CPU (Änderung)",
+      "started": "Gestartet",
+      "seen": "Dazwischen aufgezeichnet"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -411,5 +428,11 @@
     "full": "Der Verlauf wird nicht gespeichert: Das Laufwerk des Verlaufsordners ist voll.",
     "other": "Der Verlauf wird nicht gespeichert: Das Schreiben in den Verlaufsordner ist fehlgeschlagen. Details stehen im Diagnoseprotokoll.",
     "locate": "Speicherort ändern"
+  },
+  "fate": {
+    "started": "Neu gestartet",
+    "passed": "Nur dazwischen aufgetreten",
+    "gone": "Beendet oder nicht mehr aufgezeichnet",
+    "kept": "Zu beiden Zeitpunkten aktiv"
   }
 }

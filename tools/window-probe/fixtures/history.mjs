@@ -1,6 +1,6 @@
 // The history page's part of the fixture, derived from the rest of it: the
 // recorded channels, five and a half minutes of per-second points, the newest
-// frame's processes and a range table, all relative to the fixture sample's
+// frame's processes, a range table and a range's two ends, all relative to the fixture sample's
 // time. Change the shape here and run it again instead of editing the JSON.
 //
 //   node tools/window-probe/fixtures/history.mjs           rewrite desktop.json
@@ -44,6 +44,21 @@ const EXTRA = [
   ["msedgewebview2.exe", 9876, 0.2, 74],
   ["rustc.exe", 30212, 11.5, 1210],
   ["Steam.exe", 7710, 0.4, 188],
+];
+
+// Of a range's two ends: programs only the first holds, those of the second
+// that started after the first, and those in neither (name, PID, seconds seen).
+const ENDED = [
+  ["ContosoSetup.exe", 26610, 7.4, 356],
+  ["MSBuild.exe", 26940, 3.1, 418],
+];
+const STARTED = new Set(["rustc.exe", "msedgewebview2.exe"]);
+const BRIEF = [
+  ["git.exe", 28104, 5],
+  ["git.exe", 28220, 5],
+  ["ContosoUpdateCheck.exe", 28316, 15],
+  ["conhost.exe", 28452, 10],
+  ["conhost.exe", 28468, 5],
 ];
 
 /** The fixture's history keys, from its sample time, hardware and the frame's base processes. */
@@ -212,7 +227,30 @@ export function historyData(fixture) {
     })),
   };
 
-  return { historyChannels: channels, historyPoints: points, historyFrame, historyTable, historyRange: [first - 20 * 3600000, now] };
+  // The same five minutes by their two ends: memory drifts, some programs
+  // ended, some started, and some came and went in between.
+  const firstTs = historyFrame.ts - 295000;
+  const kept = processes.filter((p) => !STARTED.has(p.name));
+  const historyCompare = {
+    before: {
+      ts: firstTs,
+      span: 5000,
+      processes: kept
+        .map((p, i) => ({ ...p, cpu: round(p.cpu * (0.5 + hash(i + 900)), 3), mem: Math.round(p.mem * (0.82 + 0.3 * hash(i + 700))) }))
+        .concat(ENDED.map(([name, pid, cpu, mem], i) => ({ name, pid, createTime: firstTs - (i + 1) * 64000, cpu, mem: mem * MIB }))),
+    },
+    after: {
+      ts: historyFrame.ts,
+      span: 5000,
+      processes: processes.map((p, i) => (STARTED.has(p.name) ? { ...p, createTime: firstTs + 41000 + (i % 7) * 23000 } : p)),
+    },
+    between: BRIEF.map(([name, pid, seen], i) => {
+      const from = firstTs + 60000 + i * 35000;
+      return { name, pid, createTime: from, cpu: 1.5, cpuMax: 4, mem: (12 + i * 9) * MIB, seen: seen * 1000, first: from, last: from + seen * 1000 };
+    }),
+  };
+
+  return { historyChannels: channels, historyPoints: points, historyFrame, historyTable, historyCompare, historyRange: [first - 20 * 3600000, now] };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

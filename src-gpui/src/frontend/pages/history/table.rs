@@ -2,14 +2,21 @@
 //! name (a group opens to its four busiest instances and the rest), with the
 //! columns chosen for each mode, a search, and a trend over the window that
 //! follows the topmost lane's reading. A row's menu lays its curve over the
-//! lanes, goes to the live process or copies its name and PIDs.
+//! lanes, goes to the live process or copies its name and PIDs. A range's two
+//! ends can be listed side by side (`compare`), and the list copied (`copy`).
 use super::marks::{MarkHints, mark_elements};
 use super::state::{Section, TableMode};
 use super::*;
-use argus_core::history::{FrameProcess, GpuAdapterUse, HistoryFrame, HistoryTable, TableProcess};
+use argus_core::history::{
+    FrameProcess, GpuAdapterUse, HistoryComparison, HistoryFrame, HistoryTable, TableProcess,
+};
+use argus_view_logic::history_compare::{self, Fate};
 use argus_view_logic::name_marks;
 use widgets::Tone;
+mod compare;
+mod copy;
 mod trends;
+use compare::{COMPARE, Gathered, group_id};
 use trends::TrendLines;
 
 /// Points in each process's trend.
@@ -41,6 +48,12 @@ enum Kind {
     Power,
     Count,
     Duration,
+    /// Bytes more or fewer, signed.
+    BytesChange,
+    /// Percentage points more or fewer, signed.
+    PercentChange,
+    /// A moment.
+    Time,
 }
 
 #[derive(Clone, Copy)]
@@ -109,6 +122,7 @@ fn columns(mode: TableMode) -> &'static [Column] {
     match mode {
         TableMode::Moment => &MOMENT,
         TableMode::Range => &RANGE,
+        TableMode::Compare => &COMPARE,
     }
 }
 
@@ -356,15 +370,17 @@ impl<'a> ProcRef<'a> {
     }
 }
 
-/// A line of the table: a category's heading (its groups, whether it is
-/// open), or a group.
+/// A line of the table: a heading (its groups, whether it is open), or a
+/// group.
 enum Entry {
-    Heading(Section, Vec<usize>, bool),
+    Heading(Gathered, Vec<usize>, bool),
     Row(usize),
 }
 
 /// A group of instances with one name, and its values in the shown columns.
+/// Two moments compared, what became of its instances is the same too.
 struct Group<'a> {
+    fate: Option<Fate>,
     name: String,
     name_lower: String,
     instances: Vec<ProcRef<'a>>,
@@ -380,12 +396,13 @@ struct PreparedCell {
 
 enum PreparedRow {
     Heading {
-        section: Section,
+        gathered: Gathered,
         count: SharedString,
         open: bool,
         cells: Vec<PreparedCell>,
     },
     Group {
+        id: String,
         name: String,
         expandable: bool,
         expanded: bool,
@@ -435,6 +452,8 @@ enum Listed {
     Moment(Option<Rc<HistoryFrame>>),
     /// The table of a range.
     Range(Rc<HistoryTable>),
+    /// The two ends of a range.
+    Compare(Rc<HistoryComparison>),
 }
 
 impl Listed {
@@ -445,22 +464,25 @@ impl Listed {
             (Self::Moment(Some(a)), Self::Moment(Some(b))) => Rc::ptr_eq(a, b),
             (Self::Moment(None), Self::Moment(None)) => true,
             (Self::Range(a), Self::Range(b)) => Rc::ptr_eq(a, b),
+            (Self::Compare(a), Self::Compare(b)) => Rc::ptr_eq(a, b),
             _ => false,
         }
     }
 
-    /// The moment's frame, when one is recorded there.
+    /// The moment's frame, when one is recorded there; the later one of two
+    /// compared.
     fn frame(&self) -> Option<&HistoryFrame> {
         match self {
             Self::Moment(frame) => frame.as_deref(),
             Self::Range(_) => None,
+            Self::Compare(ends) => ends.after.as_ref(),
         }
     }
 
     /// The range's table.
     fn table(&self) -> Option<&HistoryTable> {
         match self {
-            Self::Moment(_) => None,
+            Self::Moment(_) | Self::Compare(_) => None,
             Self::Range(table) => Some(table),
         }
     }
@@ -642,6 +664,19 @@ impl Desktop {
                 let range = with_offset(range, from, self.history_offsets_differ() && !split);
                 tr!("history.table.range", range = range)
             }
+            TableMode::Compare => {
+                // The moments compared, once told; the range asked about before.
+                let (from, to) = self
+                    .perf
+                    .history
+                    .compare
+                    .as_deref()
+                    .and_then(|ends| Some((ends.before.as_ref()?.ts, ends.after.as_ref()?.ts)))
+                    .unwrap_or_else(|| self.history_table_range());
+                let (range, split) = span_label(from, to, true);
+                let range = with_offset(range, from, self.history_offsets_differ() && !split);
+                tr!("history.table.compare", range = range)
+            }
         }
     }
 
@@ -653,11 +688,7 @@ impl Desktop {
         let p = self.nav.palette;
         let mode = self.perf.history.mode;
         let bits = self.history_bits();
-        let mode_key = if mode == TableMode::Range {
-            "range"
-        } else {
-            "moment"
-        };
+        let mode_key = mode.key();
         let pref = format!("history.columns.{mode_key}");
         let shown_keys = shown_columns(&self.prefs.get::<Value>(&pref, Value::Null), mode);
         let shown = columns(mode)
@@ -674,8 +705,14 @@ impl Desktop {
                 Heard::Told(frame) => Some(Listed::Moment(Some(frame.clone()))),
             },
             TableMode::Range => self.perf.history.table.clone().map(Listed::Range),
+            TableMode::Compare => self.perf.history.compare.clone().map(Listed::Compare),
         };
         let no_answer = answer.is_none();
+        // One record alone leaves nothing to compare it with.
+        let one_record = matches!(
+            &answer,
+            Some(Listed::Compare(ends)) if ends.before.is_some() && ends.after.is_none()
+        );
         // Live processes are the running ones: any of them can be gone to.
         let frame = if live {
             self.snapshot.as_ref().map(|s| s.timestamp)
@@ -686,7 +723,7 @@ impl Desktop {
                 .map(|frame| frame.ts)
         };
         let seconds = match mode {
-            TableMode::Moment => 1.,
+            TableMode::Moment | TableMode::Compare => 1.,
             TableMode::Range => {
                 let (from, to) = self.history_table_range();
                 answer
@@ -706,7 +743,8 @@ impl Desktop {
             "gpu" => p.gpu,
             _ => p.cpu,
         };
-        let has_trend = self.history_trend_shown();
+        // Two moments have no course between them to draw.
+        let has_trend = mode != TableMode::Compare && self.history_trend_shown();
         let moment_trends = (mode == TableMode::Moment)
             .then(|| {
                 self.perf
@@ -737,6 +775,7 @@ impl Desktop {
             match saved {
                 Some(saved) if saved.0 == "name" || shown.iter().any(|c| c.key == saved.0) => saved,
                 // A column this source does not show orders nothing.
+                _ if mode == TableMode::Compare => ("memChange", true),
                 _ => ("cpu", true),
             }
         };
@@ -774,6 +813,16 @@ impl Desktop {
         } else {
             let live_slice = self.snapshot.as_ref().map_or(&[][..], |s| &s.processes);
             let recorded = |process| ProcRef::Recorded(process);
+            let compared = match &answer {
+                Some(Listed::Compare(ends)) => {
+                    let running: HashSet<(u32, i64)> = live_slice
+                        .iter()
+                        .map(|process| (process.pid, process.create_time.0))
+                        .collect();
+                    history_compare::compare(ends, |pid, created| running.contains(&(pid, created)))
+                }
+                _ => Vec::new(),
+            };
             let processes: Vec<ProcRef<'_>> = if live {
                 live_slice.iter().map(ProcRef::Live).collect()
             } else {
@@ -788,6 +837,9 @@ impl Desktop {
                         .iter()
                         .map(|process| recorded(process))
                         .collect(),
+                    Some(Listed::Compare(_)) => {
+                        compared.iter().map(|process| recorded(process)).collect()
+                    }
                     Some(Listed::Moment(None)) | None => Vec::new(),
                 }
             };
@@ -817,19 +869,23 @@ impl Desktop {
                     .collect()
             };
             let mut groups: Vec<Group<'_>> = Vec::new();
-            let mut group_index: HashMap<String, usize> = HashMap::new();
-            for &process in &processes {
+            let mut group_index: HashMap<(Option<Fate>, String), usize> = HashMap::new();
+            for (index, &process) in processes.iter().enumerate() {
+                let fate = compared.get(index).map(|process| process.fate);
                 let raw_name = process.name();
                 if searching && !query.finds(raw_name) {
                     continue;
                 }
                 let lower = raw_name.to_lowercase();
-                if let Some(&idx) = group_index.get(&lower) {
+                let key = (fate, lower);
+                if let Some(&idx) = group_index.get(&key) {
                     groups[idx].instances.push(process);
                 } else {
                     let idx = groups.len();
-                    group_index.insert(lower.clone(), idx);
+                    let lower = key.1.clone();
+                    group_index.insert(key, idx);
                     groups.push(Group {
+                        fate,
                         name: raw_name.to_owned(),
                         name_lower: lower,
                         instances: vec![process],
@@ -872,17 +928,30 @@ impl Desktop {
                     self.perf.history.kinds.section(&group.name)
                 }
             };
+            // Sorted by name, the categories; two moments compared, always
+            // what became of the processes.
+            let headings: Vec<Gathered> = if mode == TableMode::Compare {
+                Fate::ALL.map(Gathered::Fate).into()
+            } else if sort_index.is_none() {
+                Section::ALL.map(Gathered::Category).into()
+            } else {
+                Vec::new()
+            };
             let mut entries = Vec::new();
-            if sort_index.is_none() {
-                for section in Section::ALL {
+            if !headings.is_empty() {
+                let under = |group: &Group<'_>, gathered: Gathered| match gathered {
+                    Gathered::Category(section) => section_of(group) == section,
+                    Gathered::Fate(fate) => group.fate == Some(fate),
+                };
+                for gathered in headings {
                     let members = (0..groups.len())
-                        .filter(|i| section_of(&groups[*i]) == section)
+                        .filter(|i| under(&groups[*i], gathered))
                         .collect::<Vec<_>>();
                     if members.is_empty() {
                         continue;
                     }
-                    let open = searching || !self.perf.history.folded.contains(section.key());
-                    entries.push(Entry::Heading(section, members.clone(), open));
+                    let open = searching || !self.perf.history.folded.contains(gathered.key());
+                    entries.push(Entry::Heading(gathered, members.clone(), open));
                     if open {
                         entries.extend(members.into_iter().map(Entry::Row));
                     }
@@ -924,6 +993,9 @@ impl Desktop {
                     Kind::Power => columns::power_label(v).into(),
                     Kind::Count => crate::regional::count(v).into(),
                     Kind::Duration => duration_label(v as i64).into(),
+                    Kind::BytesChange => signed(v, theme::memory).into(),
+                    Kind::PercentChange => signed(v, theme::cpu).into(),
+                    Kind::Time => moment_label(v as i64, true).into(),
                 }
             };
             let heat = |column: &Column, value: Option<f64>| -> f32 {
@@ -964,24 +1036,34 @@ impl Desktop {
             let mut rows = Vec::with_capacity(entries.len());
             for entry in entries {
                 match entry {
-                    Entry::Heading(section, members, open) => {
+                    Entry::Heading(gathered, members, open) => {
                         let instances = members
                             .iter()
                             .flat_map(|i| groups[*i].instances.iter().copied())
                             .collect::<Vec<_>>();
                         let values = aggregate(&instances);
+                        let mut cells = make_cells(&values, false);
+                        if mode == TableMode::Compare {
+                            // When they started and for how long they were
+                            // seen adds up to nothing.
+                            for (cell, column) in cells.iter_mut().zip(&shown) {
+                                if !column.additive {
+                                    cell.text = SharedString::default();
+                                }
+                            }
+                        }
                         rows.push(PreparedRow::Heading {
-                            section,
+                            gathered,
                             count: members.len().to_string().into(),
                             open,
-                            cells: make_cells(&values, false),
+                            cells,
                         });
                     }
                     Entry::Row(index) => {
                         let group = &groups[index];
                         let expandable = group.instances.len() > 1;
-                        let expanded =
-                            expandable && self.perf.history.expanded.contains(&group.name);
+                        let id = group_id(group.fate, &group.name);
+                        let expanded = expandable && self.perf.history.expanded.contains(&id);
                         let icon_process = by_name.get(&group.name_lower).copied();
                         let publisher = icon_process
                             .and_then(|process| process.company.as_deref())
@@ -1015,6 +1097,7 @@ impl Desktop {
                             .into();
                         let target = single.and_then(|p| p.target(frame, &live_by_key));
                         rows.push(PreparedRow::Group {
+                            id,
                             name: group.name.clone(),
                             expandable,
                             expanded,
@@ -1218,22 +1301,17 @@ impl Desktop {
                         };
                         match entry {
                             PreparedRow::Heading {
-                                section,
+                                gathered,
                                 count,
                                 open,
                                 cells,
                             } => {
-                                let key = section.key();
-                                let tone = match section {
-                                    Section::Apps => p.group_apps,
-                                    Section::Background => p.group_background,
-                                    Section::Windows => p.group_windows,
-                                };
+                                let key = gathered.key();
+                                let title = SharedString::from(gathered.title());
+                                let tone = gathered.tone(&p);
                                 let mut line = row
                                     .id(SharedString::from(format!("history-section-{key}")))
-                                    .map(|row| {
-                                        item(row, label(&format!("processes.section.{key}")).into())
-                                    })
+                                    .map(|row| item(row, title.clone()))
                                     .aria_expanded(*open)
                                     .bg(tone.opacity(tables::HEADING_TINT))
                                     .when(!searching, |d| d.cursor_pointer())
@@ -1279,9 +1357,7 @@ impl Desktop {
                                                     .truncate()
                                                     .font_weight(theme::LABEL_WEIGHT)
                                                     .text_color(p.ink)
-                                                    .child(label(&format!(
-                                                        "processes.section.{key}"
-                                                    ))),
+                                                    .child(title),
                                             )
                                             .child(
                                                 div()
@@ -1331,6 +1407,7 @@ impl Desktop {
                                 );
                             }
                             PreparedRow::Group {
+                                id,
                                 name,
                                 expandable,
                                 expanded,
@@ -1344,7 +1421,7 @@ impl Desktop {
                                 cells,
                                 ..
                             } => {
-                                let selected = selected_row.as_deref() == Some(name.as_str());
+                                let selected = selected_row.as_deref() == Some(id.as_str());
                                 let icon_el = desktop
                                     .upgrade()
                                     .and_then(|d| {
@@ -1366,12 +1443,12 @@ impl Desktop {
                                         },
                                     );
                                 let expand_owner = desktop.clone();
-                                let toggle_key = name.clone();
+                                let toggle_key = id.clone();
                                 // Selected: the accent's tint and the selection
                                 // mark, the row that assistive technology
                                 // follows while the table holds the focus.
                                 let mut line = row
-                                    .id(SharedString::from(format!("history-row-{name}")))
+                                    .id(SharedString::from(format!("history-row-{id}")))
                                     .map(|row| item(row, name.clone().into()))
                                     .relative()
                                     .aria_selected(selected)
@@ -1393,7 +1470,7 @@ impl Desktop {
                                             .child(
                                                 div()
                                                     .id(SharedString::from(format!(
-                                                        "history-expand-{name}"
+                                                        "history-expand-{id}"
                                                     )))
                                                     .w(px(16.))
                                                     .h(px(16.))
@@ -1486,7 +1563,7 @@ impl Desktop {
                                 }
                                 let menu =
                                     build_row_menu(curve.as_deref(), name, pids, target.clone());
-                                let select_key = name.clone();
+                                let select_key = id.clone();
                                 let click_owner = desktop.clone();
                                 let menu_owner = desktop.clone();
                                 out.push(
@@ -1669,7 +1746,9 @@ impl Desktop {
                         .text_color(p.faint)
                         .child(label(if no_answer {
                             "history.table.loading"
-                        } else if mode == TableMode::Range {
+                        } else if one_record {
+                            "history.table.emptyCompare"
+                        } else if mode != TableMode::Moment {
                             "history.table.emptyRange"
                         } else {
                             "history.noRecordAt"
@@ -1681,20 +1760,20 @@ impl Desktop {
         let clearing = self.perf.history.pin.is_some() || self.perf.history.selection.is_some();
         let mode_choice = self.segments(
             "history-table-mode",
-            vec![
+            [
+                (TableMode::Moment, "history.table.modeMoment"),
+                (TableMode::Range, "history.table.modeRange"),
+                (TableMode::Compare, "history.table.modeCompare"),
+            ]
+            .map(|(listed, name)| {
                 (
-                    label("history.table.modeMoment"),
+                    label(name),
                     None,
-                    FrontendAction::History(Command::Mode(false)),
-                    mode == TableMode::Moment,
-                ),
-                (
-                    label("history.table.modeRange"),
-                    None,
-                    FrontendAction::History(Command::Mode(true)),
-                    mode == TableMode::Range,
-                ),
-            ],
+                    FrontendAction::History(Command::Mode(listed)),
+                    mode == listed,
+                )
+            })
+            .into(),
             cx,
         );
         let mut chooser_items = vec![
@@ -1717,19 +1796,24 @@ impl Desktop {
             item
         }));
         chooser_items.push(MenuItem::separator());
-        chooser_items.push(
-            MenuItem::new(
-                label("history.table.trend"),
-                FrontendAction::History(Command::Trend),
-            )
-            .checked(has_trend)
-            .stay(),
-        );
+        if mode != TableMode::Compare {
+            chooser_items.push(
+                MenuItem::new(
+                    label("history.table.trend"),
+                    FrontendAction::History(Command::Trend),
+                )
+                .checked(has_trend)
+                .stay(),
+            );
+        }
         chooser_items.push(MenuItem::new(
             label("history.table.resetColumns"),
             FrontendAction::History(Command::ResetColumns),
         ));
         let search_input = self.history_search_input(window, cx);
+        let copied = prepared.clone();
+        let copied_columns: Rc<[String]> =
+            shown.iter().map(|column| column_name(column.key)).collect();
         let heading = div()
             .flex()
             .flex_wrap()
@@ -1775,6 +1859,36 @@ impl Desktop {
                 window,
                 cx,
             )))
+            .child(
+                div()
+                    .relative()
+                    .child(
+                        self.btn_small(
+                            "history-copy",
+                            label("history.table.copy"),
+                            Some("CopyIcon"),
+                            Tone::Plain,
+                        )
+                        .disabled(!has_rows)
+                        .tooltip(|window, cx| {
+                            widgets::tooltip(label("history.table.copyTitle"), window, cx)
+                        })
+                        .on_click(cx.listener(
+                            move |this, _, window, cx| {
+                                let title = this.history_table_title();
+                                let compared = mode == TableMode::Compare;
+                                let text =
+                                    copy::copied_text(&title, &copied_columns, &copied, compared);
+                                let action = FrontendAction::Copy(text, "history.copied.list");
+                                this.act(action, window, cx);
+                            },
+                        )),
+                    )
+                    .child(layout::anchor_probe(
+                        "history-copy",
+                        self.nav.anchors.clone(),
+                    )),
+            )
             .child(
                 div()
                     .relative()
@@ -1979,7 +2093,7 @@ impl Desktop {
             .iter()
             .enumerate()
             .filter_map(|(index, row)| match row {
-                PreparedRow::Group { name, .. } => Some((index, name.as_str())),
+                PreparedRow::Group { id, .. } => Some((index, id.as_str())),
                 _ => None,
             })
             .collect();
@@ -1991,10 +2105,10 @@ impl Desktop {
             .history
             .selected
             .as_deref()
-            .and_then(|selected| groups.iter().position(|(_, name)| *name == selected));
+            .and_then(|selected| groups.iter().position(|(_, id)| *id == selected));
         let next = at.map_or(0, |at| at.saturating_add_signed(direction).min(last));
-        let (index, name) = groups[next];
-        self.perf.history.selected = Some(name.to_owned());
+        let (index, id) = groups[next];
+        self.perf.history.selected = Some(id.to_owned());
         self.perf
             .history
             .table_scroll
@@ -2013,11 +2127,11 @@ impl Desktop {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> bool {
-        let Some(name) = self.perf.history.selected.clone() else {
+        let Some(id) = self.perf.history.selected.clone() else {
             return false;
         };
         if !matches!(self.perf.history.source, super::state::Source::System)
-            || !self.history_open_group(&name, window, cx)
+            || !self.history_open_group(&id, window, cx)
         {
             return false;
         }
@@ -2027,10 +2141,11 @@ impl Desktop {
 
     /// A double-click or Enter on a process row: a group opens or closes, a
     /// single process still running is shown on the Processes page, and one
-    /// that has exited says so. False when the table does not list `name`.
+    /// that has exited says so. False when the table does not list `id`
+    /// (`group_id`).
     pub(super) fn history_open_group(
         &mut self,
-        name: &str,
+        id: &str,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> bool {
@@ -2043,30 +2158,34 @@ impl Desktop {
         else {
             return false;
         };
-        let Some((expandable, target, single_pid)) = table.rows.iter().find_map(|row| match row {
-            PreparedRow::Group {
-                name: listed,
-                expandable,
-                target,
-                single_pid,
-                ..
-            } if listed == name => Some((*expandable, target.clone(), single_pid.clone())),
-            _ => None,
-        }) else {
+        let Some((name, expandable, target, single_pid)) =
+            table.rows.iter().find_map(|row| match row {
+                PreparedRow::Group {
+                    id: listed,
+                    name,
+                    expandable,
+                    target,
+                    single_pid,
+                    ..
+                } if listed == id => Some((
+                    name.clone(),
+                    *expandable,
+                    target.clone(),
+                    single_pid.clone(),
+                )),
+                _ => None,
+            })
+        else {
             return false;
         };
         if expandable {
-            if !self.perf.history.expanded.remove(name) {
-                self.perf.history.expanded.insert(name.to_owned());
+            if !self.perf.history.expanded.remove(id) {
+                self.perf.history.expanded.insert(id.to_owned());
             }
         } else if let Some(target) = target {
             self.act(FrontendAction::RevealProcess(target), window, cx);
         } else {
-            let exited = tr!(
-                "history.instanceUnavailable",
-                name = name.to_owned(),
-                pid = single_pid
-            );
+            let exited = tr!("history.instanceUnavailable", name = name, pid = single_pid);
             self.notify_toast(widgets::ToastKind::Info, exited);
         }
         true
@@ -2172,6 +2291,18 @@ impl Desktop {
     }
 }
 
+/// A change with its sign; one that rounds to nothing goes without.
+fn signed(value: f64, format: impl Fn(f64) -> String) -> String {
+    let size = format(value.abs());
+    if size == format(0.) {
+        size
+    } else if value < 0. {
+        format!("-{size}")
+    } else {
+        format!("+{size}")
+    }
+}
+
 /// A process's trend: a small area, scaled to its own highest value, drawn
 /// as an image at the window's density (`charts::sparkline_image`).
 fn sparkline(trend: Option<Vec<Option<f64>>>, color: Hsla) -> AnyElement {
@@ -2213,8 +2344,8 @@ fn sparkline(trend: Option<Vec<Option<f64>>>, color: Hsla) -> AnyElement {
 mod tests {
     // Named imports keep the glob-imported GPUI `test` macro out of scope.
     use super::{
-        FrameProcess, MOMENT, Page, RANGE, TableProcess, columns_min_width, local_span,
-        process_value, px, tables,
+        COMPARE, FrameProcess, MOMENT, Page, RANGE, TableProcess, columns_min_width, local_span,
+        process_value, px, signed, tables,
     };
     use time::{Date, Month, PrimitiveDateTime, Time, UtcOffset};
 
@@ -2293,8 +2424,18 @@ mod tests {
     }
 
     #[test]
+    fn a_change_carries_its_sign_unless_it_rounds_to_nothing() {
+        let whole = |value: f64| format!("{value:.0}");
+        assert_eq!(signed(12., whole), "+12");
+        assert_eq!(signed(-12., whole), "-12");
+        assert_eq!(signed(0.2, whole), "0");
+        assert_eq!(signed(-0.2, whole), "0");
+    }
+
+    #[test]
     fn every_column_header_sorts() {
-        for key in std::iter::once("name").chain(MOMENT.iter().chain(&RANGE).map(|c| c.key)) {
+        let columns = MOMENT.iter().chain(&RANGE).chain(&COMPARE);
+        for key in std::iter::once("name").chain(columns.map(|c| c.key)) {
             let Some(column) = tables::SortColumn::of(Page::History, key) else {
                 panic!("history column {key} does not sort");
             };

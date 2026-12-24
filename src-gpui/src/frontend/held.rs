@@ -16,7 +16,7 @@ use argus_core::details::ProcessDetails;
 use argus_core::filelock::LockReport;
 use argus_core::hardware::disk_details::DiskDetails;
 use argus_core::history::{
-    HistoryChannel, HistoryEvents, HistoryFrame, HistorySeries, HistoryTable,
+    HistoryChannel, HistoryComparison, HistoryEvents, HistoryFrame, HistorySeries, HistoryTable,
 };
 use argus_core::rules::RuleStats;
 use argus_core::watch::WatchView;
@@ -100,6 +100,8 @@ pub(in crate::frontend) struct GivenHistory {
     pub(in crate::frontend) frame: Heard<Rc<HistoryFrame>>,
     /// The table of every range.
     pub(in crate::frontend) table: Option<GivenTable>,
+    /// The two ends of every range.
+    pub(in crate::frontend) compare: Option<Rc<HistoryComparison>>,
     /// The first and the last record; nothing while nothing is recorded.
     pub(in crate::frontend) range: Heard<(i64, i64)>,
 }
@@ -351,6 +353,7 @@ impl Held {
             Answer::HistoryChannels => given.channels.is_some(),
             Answer::HistoryFrame => given.frame.came(),
             Answer::HistoryTable => given.table.is_some(),
+            Answer::HistoryCompare => given.compare.is_some(),
             Answer::HistoryRange => given.range.came(),
             Answer::Details(key) => self.details.contains_key(key),
             Answer::Signature(key) => self.signatures.contains_key(key),
@@ -504,6 +507,7 @@ mod tests {
             Answer::HistoryChannels,
             Answer::HistoryFrame,
             Answer::HistoryTable,
+            Answer::HistoryCompare,
             Answer::HistoryRange,
         ];
         for answer in &queries {
@@ -524,6 +528,7 @@ mod tests {
             to: 1,
             table: Rc::default(),
         });
+        given.compare = Some(Rc::default());
         given.range = Heard::Nothing;
         for answer in &queries {
             assert!(held.has(answer), "{answer:?}");

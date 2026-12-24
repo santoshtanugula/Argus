@@ -848,12 +848,22 @@ thread_local! {
     pub(super) static V5_CHUNK_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
+/// The frame nearest to `ts`, within a minute of it.
 pub fn frame(dir: &Path, ts: i64) -> Option<HistoryFrame> {
     let _read = maintenance::PUBLICATION
         .read()
         .unwrap_or_else(|e| e.into_inner());
-    let lo = ts.saturating_sub(60_000);
-    let hi = ts.saturating_add(60_000);
+    nearest_frame(
+        dir,
+        ts.saturating_sub(60_000),
+        ts,
+        ts.saturating_add(60_000),
+    )
+}
+
+/// The frame starting nearest to `ts` of those starting in `lo..=hi`. The
+/// caller holds `maintenance::PUBLICATION`.
+pub(super) fn nearest_frame(dir: &Path, lo: i64, ts: i64, hi: i64) -> Option<HistoryFrame> {
     let mut days_open: Vec<DayRead> = Vec::new();
     let mut candidates: Vec<(u64, usize, usize, usize)> = Vec::new();
     let mut seq = 0usize;
@@ -871,7 +881,7 @@ pub fn frame(dir: &Path, ts: i64) -> Option<HistoryFrame> {
             };
             let f_ts = d.idx.day * DAY_MS + i64::from(ms);
             let diff = f_ts.abs_diff(ts);
-            if diff <= 60_000 {
+            if (lo..=hi).contains(&f_ts) {
                 candidates.push((diff, seq, d_slot, i));
                 seq += 1;
             }

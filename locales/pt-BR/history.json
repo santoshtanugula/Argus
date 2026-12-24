@@ -4,7 +4,8 @@
   },
   "copied": {
     "name": "nome",
-    "namePid": "nome e PID"
+    "namePid": "nome e PID",
+    "list": "lista de processos"
   },
   "noRecordAt": "Sem registros neste momento",
   "earliest": "Registro mais antigo",
@@ -243,15 +244,20 @@
     "latest": "Processos em {time} (mais recente)",
     "moment": "Processos em {time}",
     "range": "Processos em {range}",
+    "compare": "Início e fim de {range}",
     "pid": "PID {pid}",
     "lastSeen": "Na última vez que o Argus o viu em execução: {mark}",
     "loading": "Lendo…",
     "modeMoment": "Momento",
     "modeRange": "Intervalo",
+    "modeCompare": "Comparar",
     "columns": "Colunas",
+    "copy": "Copiar lista",
+    "copyTitle": "Copia os processos listados para colar em um arquivo de texto ou planilha",
     "chooser": {
       "moment": "Colunas de “Momento”",
-      "range": "Colunas de “Intervalo”"
+      "range": "Colunas de “Intervalo”",
+      "compare": "Colunas de “Comparar”"
     },
     "trend": "Minigráficos de tendência",
     "resetColumns": "Restaurar colunas padrão",
@@ -262,6 +268,7 @@
     },
     "search": "Pesquisar processos",
     "emptyRange": "Nenhum processo registrado neste intervalo",
+    "emptyCompare": "Há apenas um momento registrado neste intervalo. Selecione um intervalo maior para comparar.",
     "netService": "Com permissões padrão, registrar o uso de rede por processo requer o serviço privilegiado.",
     "live": "Processos mais recentes"
   },
@@ -297,7 +304,17 @@
       "handles": "Identificadores"
     },
     "trend": "Tend. · {name}",
-    "trendTitle": "Variação no intervalo selecionado, conforme a leitura da faixa superior"
+    "trendTitle": "Variação no intervalo selecionado, conforme a leitura da faixa superior",
+    "compare": {
+      "memBefore": "Memória no início",
+      "memAfter": "Memória no fim",
+      "memChange": "Variação de memória",
+      "cpuBefore": "CPU no início",
+      "cpuAfter": "CPU no fim",
+      "cpuChange": "Variação de CPU",
+      "started": "Iniciado",
+      "seen": "Tempo registrado no intervalo"
+    }
   },
   "trend": {
     "cpu": "CPU",
@@ -417,5 +434,11 @@
     "full": "O histórico não está sendo salvo: a unidade da pasta do histórico está cheia.",
     "other": "O histórico não está sendo salvo: falha ao gravar na pasta do histórico. Consulte o log de diagnóstico para mais detalhes.",
     "locate": "Alterar local"
+  },
+  "fate": {
+    "started": "Iniciados",
+    "passed": "Apareceram só no intervalo",
+    "gone": "Encerrados ou não mais registrados",
+    "kept": "Em execução nos dois momentos"
   }
 }

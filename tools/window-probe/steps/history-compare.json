@@ -1,0 +1,28 @@
+{
+  "about": "历史页进程表的“对比”：并排列出区间首尾两个时刻的进程，按区间内启动、仅在中途出现、已结束或不再有记录、首尾均在运行分组。检查切换模式、↓ 跳过分组标题逐行选中、Enter 展开同名进程、“列”菜单与“复制列表”的内容（inspectLayout.lastCopy）；浅色、深色、较窄窗口与英语各截取一张。",
+  "window": [1200, 960],
+  "steps": [
+    { "control": { "motion": "off", "uiMotion": "off", "pointerOutside": true, "theme": "light", "preference": { "history.split": 0.34 } } },
+    { "control": { "page": "history", "pointerOutside": true }, "wait": 600, "inspect": "layout", "label": "start", "capture": "moment",
+      "expect": { "history.mode": "moment" } },
+    { "control": { "clickAnchor": "seg:history-table-mode:2" } },
+    { "control": { "pointerOutside": true }, "wait": 400, "inspect": "layout", "label": "compared", "capture": "compare-light",
+      "expect": { "history.mode": "compare" } },
+    { "control": { "clickAnchor": "history-copy" }, "wait": 200, "inspect": "layout", "label": "copied", "capture": "copied",
+      "expectNot": { "lastCopy": null } },
+    { "control": { "pointerOutside": true }, "wait": 2200 },
+    { "control": { "keys": ["down"] }, "inspect": "layout", "label": "first-row",
+      "expect": { "history.tableSelected": "started:rustc.exe" } },
+    { "control": { "keys": ["down", "enter"] }, "inspect": "layout", "label": "expanded", "capture": "expanded",
+      "expect": { "history.tableSelected": "started:msedgewebview2.exe" } },
+    { "control": { "keys": ["enter"] } },
+    { "control": { "clickAnchor": "history-columns" }, "wait": 300, "inspect": "menu", "label": "columns", "capture": "columns" },
+    { "control": { "keys": ["escape"], "pointerOutside": true }, "wait": 300 },
+    { "control": { "clickAnchor": "seg:history-table-mode:2" } },
+    { "control": { "pointerOutside": true, "theme": "dark" }, "wait": 800, "capture": "compare-dark" },
+    { "probe": "size 900 760", "wait": 800, "capture": "compare-narrow" },
+    { "probe": "size 1200 960", "control": { "theme": "light", "language": "en-US", "pointerOutside": true }, "wait": 800, "capture": "compare-english" },
+    { "control": { "clickAnchor": "seg:history-table-mode:1" }, "wait": 300, "inspect": "layout", "label": "range", "expect": { "history.mode": "range" } },
+    { "control": { "clickAnchor": "seg:history-table-mode:0" }, "wait": 300, "inspect": "layout", "label": "moment-again", "expect": { "history.mode": "moment" } }
+  ]
+}

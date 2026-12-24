@@ -1103,6 +1103,10 @@ pub fn history_table(
     Ok(history::table(dir, from, to, &trend, points))
 }
 
+pub fn history_compare(dir: &Path, from: i64, to: i64) -> history::HistoryComparison {
+    history::compare(dir, from, to)
+}
+
 pub fn history_usage(store: &SettingsStore, location: &HistoryLocation<'_>) -> HistoryUsageView {
     let path = location.read().clone();
     HistoryUsageView {
