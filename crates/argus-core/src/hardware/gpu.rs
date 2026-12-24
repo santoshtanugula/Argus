@@ -68,6 +68,10 @@ pub struct GpuInfo {
     pub temperature_max: Option<f32>,
     /// Intel's processor graphics at PCI 0:2:0, verified by vendor ID.
     pub intel_integrated: bool,
+    /// The card as Windows's per-program GPU preferences name it
+    /// (`gpu_preference::adapter_key`); none for an adapter that is no PCI card.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preference_key: Option<String>,
     pub driver_version: Option<String>,
     pub driver_date: Option<String>,
     pub direct_x: Option<DirectXInfo>,
@@ -1009,6 +1013,10 @@ fn describe(
                 engines,
                 temperature_max: max_temperature(has_caps, caps.TemperatureMax),
                 intel_integrated: processor_graphics(vendor, pci),
+                preference_key: driver
+                    .device
+                    .as_ref()
+                    .and_then(|device| crate::gpu_preference::adapter_key(&device.instance_id())),
                 driver_version: driver.version,
                 driver_date: driver.date,
                 direct_x,
@@ -1477,6 +1485,7 @@ mod tests {
                 engines: vec!["3D".into()],
                 temperature_max: None,
                 intel_integrated: false,
+                preference_key: None,
                 driver_version: None,
                 driver_date: None,
                 direct_x: None,

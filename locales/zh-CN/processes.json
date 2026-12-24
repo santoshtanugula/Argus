@@ -438,10 +438,16 @@
     "high": "高",
     "veryHigh": "非常高"
   },
+  "gpuPreference": {
+    "automatic": "由 Windows 决定",
+    "powerSaving": "节能",
+    "highPerformance": "高性能"
+  },
   "menu": {
     "endAll": "结束全部 {count} 个进程",
     "setPriority": "设置优先级",
     "priorityAndCores": "优先级与核心",
+    "preferredGpu": "首选显卡",
     "ioPriority": "I/O 优先级",
     "memoryPriority": "内存优先级",
     "cores": "CPU 核心",

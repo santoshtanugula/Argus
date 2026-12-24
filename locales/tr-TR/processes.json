@@ -447,6 +447,11 @@
     "high": "Yüksek",
     "veryHigh": "Çok yüksek"
   },
+  "gpuPreference": {
+    "automatic": "Kararı Windows versin",
+    "powerSaving": "Güç tasarrufu",
+    "highPerformance": "Yüksek performans"
+  },
   "menu": {
     "endAll": {
       "one": "{count} işlemi sonlandır",
@@ -454,6 +459,7 @@
     },
     "setPriority": "Öncelik ayarla",
     "priorityAndCores": "Öncelik ve çekirdekler",
+    "preferredGpu": "Tercih edilen GPU",
     "ioPriority": "I/O önceliği",
     "memoryPriority": "Bellek önceliği",
     "cores": "CPU çekirdekleri",

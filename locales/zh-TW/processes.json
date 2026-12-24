@@ -421,10 +421,16 @@
     "high": "高",
     "veryHigh": "非常高"
   },
+  "gpuPreference": {
+    "automatic": "由 Windows 決定",
+    "powerSaving": "省電",
+    "highPerformance": "高效能"
+  },
   "menu": {
     "endAll": "結束全部 {count} 個處理程序",
     "setPriority": "設定優先順序",
     "priorityAndCores": "優先順序與核心",
+    "preferredGpu": "慣用顯示卡",
     "ioPriority": "I/O 優先順序",
     "memoryPriority": "記憶體優先順序",
     "cores": "CPU 核心",

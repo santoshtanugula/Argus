@@ -444,12 +444,18 @@
     "high": "高",
     "veryHigh": "非常に高い"
   },
+  "gpuPreference": {
+    "automatic": "Windows で自動的に選択",
+    "powerSaving": "省電力",
+    "highPerformance": "高パフォーマンス"
+  },
   "menu": {
     "endAll": {
       "other": "{count} 件のプロセスをすべて終了"
     },
     "setPriority": "優先度の設定",
     "priorityAndCores": "優先度とコア",
+    "preferredGpu": "優先する GPU",
     "ioPriority": "I/O 優先度",
     "memoryPriority": "メモリ優先度",
     "cores": "CPU コア",

@@ -758,6 +758,38 @@ pub fn registered_debugger() -> Option<String> {
     }
 }
 
+pub fn gpu_preferences() -> argus_core::gpu_preference::GpuPreferences {
+    #[cfg(windows)]
+    {
+        argus_core::gpu_preference::read()
+    }
+    #[cfg(not(windows))]
+    {
+        Default::default()
+    }
+}
+
+/// Records which graphics card `programs` use from their next start, and
+/// answers with every choice now recorded.
+pub fn set_gpu_preference(
+    programs: &[String],
+    choice: &argus_core::gpu_preference::GpuChoice,
+) -> Result<argus_core::gpu_preference::GpuPreferences, AppActionError> {
+    #[cfg(windows)]
+    let raw = argus_core::gpu_preference::set(programs, choice);
+    #[cfg(not(windows))]
+    let raw = {
+        let _ = (programs, choice);
+        unsupported()
+    };
+    action_result(
+        "set GPU preference",
+        "local",
+        raw.map_err(AppActionError::from),
+    )?;
+    Ok(gpu_preferences())
+}
+
 pub fn debug_process(elevated: bool, pid: u32, create_time: i64) -> Result<(), AppActionError> {
     #[cfg(windows)]
     {

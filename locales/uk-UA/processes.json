@@ -453,6 +453,11 @@
     "high": "Високий",
     "veryHigh": "Дуже високе"
   },
+  "gpuPreference": {
+    "automatic": "На розсуд Windows",
+    "powerSaving": "Енергозбереження",
+    "highPerformance": "Висока продуктивність"
+  },
   "menu": {
     "endAll": {
       "one": "Завершити {count} процес",
@@ -462,6 +467,7 @@
     },
     "setPriority": "Установити пріоритет",
     "priorityAndCores": "Пріоритет і ядра",
+    "preferredGpu": "Бажаний GPU",
     "ioPriority": "Пріоритет I/O",
     "memoryPriority": "Пріоритет пам’яті",
     "cores": "Ядра CPU",

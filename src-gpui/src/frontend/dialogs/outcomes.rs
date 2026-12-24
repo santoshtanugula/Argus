@@ -224,6 +224,14 @@ impl Desktop {
                 "control_service" | "set_startup_enabled" | "close_connection",
             )
             | PendingCommand::ServiceStartType { .. } => self.poll_page(window, cx),
+            PendingCommand::Unit("set_gpu_preference") => {
+                let text = tr!(
+                    "actions.gpuPreference.done",
+                    name = meta.target_name.as_deref().unwrap_or(""),
+                    card = meta.display.as_deref().unwrap_or(""),
+                );
+                self.notify_toast_for(ToastKind::Success, text, 5000);
+            }
             PendingCommand::Unit("set_service_start_type_registry") => {
                 self.notify_toast(ToastKind::Success, label("services.packaged.done"));
                 self.poll_page(window, cx);
@@ -307,6 +315,16 @@ impl Desktop {
             }
             PendingCommand::Unit("sign_out_user") => self.signed_out(Some((error, &message))),
             PendingCommand::Unit("portable_cleanup") => self.portable_cleanup_failed(message),
+            PendingCommand::Unit("set_gpu_preference") => {
+                let text = tr!(
+                    "actions.gpuPreference.failed",
+                    name = meta.target_name.as_deref().unwrap_or(""),
+                    error = message.trim(),
+                );
+                self.notify_toast(ToastKind::Error, text);
+                // Of several programs, those before the failure changed.
+                self.poll_page(window, cx);
+            }
             // The host's message is Windows's words alone: say what failed.
             PendingCommand::Unit("reveal_in_explorer") => {
                 self.notify_toast(

@@ -450,6 +450,11 @@
     "high": "גבוהה",
     "veryHigh": "גבוהה מאוד"
   },
+  "gpuPreference": {
+    "automatic": "לתת ל-Windows להחליט",
+    "powerSaving": "חיסכון בחשמל",
+    "highPerformance": "ביצועים גבוהים"
+  },
   "menu": {
     "endAll": {
       "one": "סיים {count} תהליך",
@@ -458,6 +463,7 @@
     },
     "setPriority": "הגדר עדיפות",
     "priorityAndCores": "עדיפות וליבות",
+    "preferredGpu": "GPU מועדף",
     "ioPriority": "עדיפות I/O",
     "memoryPriority": "עדיפות זיכרון",
     "cores": "ליבות CPU",

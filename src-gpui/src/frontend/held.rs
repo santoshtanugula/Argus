@@ -14,6 +14,7 @@ use argus_app::commands::{AppInfo, HistoryUsageView};
 use argus_core::Signature;
 use argus_core::details::ProcessDetails;
 use argus_core::filelock::LockReport;
+use argus_core::gpu_preference::GpuPreferences;
 use argus_core::hardware::disk_details::DiskDetails;
 use argus_core::history::{
     HistoryChannel, HistoryEvents, HistoryFrame, HistorySeries, HistoryTable,
@@ -127,6 +128,7 @@ pub(in crate::frontend) struct Held {
     pub(in crate::frontend) desktop_shell: Heard<Identity>,
     /// The registered debugger; nothing when none is.
     pub(in crate::frontend) debugger: Heard<String>,
+    pub(in crate::frontend) gpu_preferences: Heard<GpuPreferences>,
     pub(in crate::frontend) rule_stats: Heard<HashMap<String, RuleStats>>,
     pub(in crate::frontend) history_usage: Heard<HistoryUsageView>,
     /// The range picker's hours: the days recorded, in buckets of an hour.
@@ -165,6 +167,7 @@ impl Held {
             lockers: Heard::NotYet,
             desktop_shell: Heard::NotYet,
             debugger: Heard::NotYet,
+            gpu_preferences: Heard::NotYet,
             rule_stats: Heard::NotYet,
             history_usage: Heard::NotYet,
             history_days: Heard::NotYet,
@@ -193,6 +196,9 @@ impl Held {
                 self.desktop_shell.said(told.as_ref())
             }
             (Answer::Debugger, AppReply::OptionalText(told)) => self.debugger.said(told.as_ref()),
+            (Answer::GpuPreferences, AppReply::GpuPreferences(told)) => {
+                self.gpu_preferences.said(Some(told))
+            }
             (Answer::RuleStats, AppReply::RuleStats(told)) => self.rule_stats.said(Some(told)),
             (Answer::HistoryUsage, AppReply::HistoryUsage(told)) => {
                 self.history_usage.said(Some(told))
@@ -257,6 +263,9 @@ impl Held {
             (Answer::Debugger, AppReply::OptionalText(told)) => {
                 self.debugger = told.clone().into();
             }
+            (Answer::GpuPreferences, AppReply::GpuPreferences(told)) => {
+                self.gpu_preferences = Heard::Told(told.clone());
+            }
             (Answer::RuleStats, AppReply::RuleStats(told)) => {
                 self.rule_stats = Heard::Told(told.clone());
             }
@@ -306,6 +315,7 @@ impl Held {
             Answer::Lockers => self.lockers = Heard::NotYet,
             Answer::DesktopShell => self.desktop_shell = Heard::NotYet,
             Answer::Debugger => self.debugger = Heard::NotYet,
+            Answer::GpuPreferences => self.gpu_preferences = Heard::NotYet,
             Answer::RuleStats => self.rule_stats = Heard::NotYet,
             Answer::HistoryUsage => self.history_usage = Heard::NotYet,
             Answer::HistoryDays => self.history_days = Heard::NotYet,
@@ -343,6 +353,7 @@ impl Held {
             Answer::Lockers => self.lockers.came(),
             Answer::DesktopShell => self.desktop_shell.came(),
             Answer::Debugger => self.debugger.came(),
+            Answer::GpuPreferences => self.gpu_preferences.came(),
             Answer::RuleStats => self.rule_stats.came(),
             Answer::HistoryUsage => self.history_usage.came(),
             Answer::HistoryDays => self.history_days.came(),

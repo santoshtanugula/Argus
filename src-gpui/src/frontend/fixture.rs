@@ -254,6 +254,7 @@ fn answer(answer: Answer, given: &Value) -> Result<Entry, Refused> {
         Answer::Lockers => answered::<LockReport>(answer, given, AppReply::LockReport),
         Answer::DesktopShell => answered(answer, given, AppReply::DesktopShell),
         Answer::Debugger => answered(answer, given, AppReply::OptionalText),
+        Answer::GpuPreferences => answered(answer, given, AppReply::GpuPreferences),
         Answer::RuleStats => {
             answered::<HashMap<String, RuleStats>>(answer, given, AppReply::RuleStats)
         }

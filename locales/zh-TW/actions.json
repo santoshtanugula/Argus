@@ -33,6 +33,13 @@
     "partial": "已變更 {count} 個處理程序的優先順序，{failed} 個沒有權限或已結束。",
     "done": "{name} 的優先順序已設為「{priority}」。"
   },
+  "gpuPreference": {
+    "done": "{name} 的慣用顯示卡已設為「{card}」，下次啟動該程式時生效。",
+    "failed": "無法變更 {name} 的慣用顯示卡。{error}",
+    "error": {
+      "accessDenied": "Windows 拒絕變更該設定。"
+    }
+  },
   "ioPriority": {
     "failed": "無法變更 {name} 的 I/O 優先順序。{error}",
     "partial": "已變更 {count} 個處理程序的 I/O 優先順序，{failed} 個未能變更：{error}",

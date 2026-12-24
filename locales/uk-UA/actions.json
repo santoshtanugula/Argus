@@ -63,6 +63,13 @@
     },
     "done": "Для {name} установлено пріоритет «{priority}»."
   },
+  "gpuPreference": {
+    "done": "Для {name} вибрано бажаний GPU «{card}». Зміна набуде чинності під час наступного запуску програми.",
+    "failed": "Не вдалося змінити бажаний GPU для {name}. {error}",
+    "error": {
+      "accessDenied": "Windows відмовила в доступі до цього параметра."
+    }
+  },
   "ioPriority": {
     "failed": "Не вдалося змінити пріоритет I/O для {name}. {error}",
     "partial": {

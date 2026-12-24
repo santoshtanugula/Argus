@@ -450,6 +450,11 @@
     "high": "Élevée",
     "veryHigh": "Très élevée"
   },
+  "gpuPreference": {
+    "automatic": "Laisser Windows décider",
+    "powerSaving": "Économie d’énergie",
+    "highPerformance": "Hautes performances"
+  },
   "menu": {
     "endAll": {
       "one": "Terminer {count} processus",
@@ -458,6 +463,7 @@
     },
     "setPriority": "Définir la priorité",
     "priorityAndCores": "Priorité et cœurs",
+    "preferredGpu": "GPU préféré",
     "ioPriority": "Priorité d’I/O",
     "memoryPriority": "Priorité mémoire",
     "cores": "Cœurs du CPU",

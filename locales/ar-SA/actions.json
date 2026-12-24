@@ -75,6 +75,13 @@
     },
     "done": "تم تعيين أولوية {name} إلى «{priority}»."
   },
+  "gpuPreference": {
+    "done": "تم تعيين GPU المفضّل لـ {name} إلى «{card}». يسري ذلك عند تشغيل البرنامج في المرة التالية.",
+    "failed": "تعذّر تغيير GPU المفضّل لـ {name}. {error}",
+    "error": {
+      "accessDenied": "رفض Windows الوصول إلى هذا الإعداد."
+    }
+  },
   "ioPriority": {
     "failed": "تعذّر تغيير أولوية I/O لـ {name}. {error}",
     "partial": {

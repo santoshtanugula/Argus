@@ -19,6 +19,7 @@ pub(super) fn own_error_texts(command: &str) -> Option<&'static str> {
         "set_cores" => Some("cores"),
         "create_dump" => Some("dump"),
         "debug_process" => Some("debug"),
+        "set_gpu_preference" => Some("gpuPreference"),
         "control_process_window" => Some("window"),
         _ => None,
     }

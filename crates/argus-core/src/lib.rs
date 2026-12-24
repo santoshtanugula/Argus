@@ -23,6 +23,7 @@ pub mod disk_process;
 pub mod dump;
 mod error;
 pub mod filelock;
+pub mod gpu_preference;
 pub mod gpu_process;
 pub mod handles;
 pub mod hardware;

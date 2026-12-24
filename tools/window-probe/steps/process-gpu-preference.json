@@ -1,0 +1,28 @@
+{
+  "about": "核对进程右键菜单的“首选显卡”：只有一块显卡时不显示；有两块时列出由 Windows 决定、节能、高性能与各显卡，勾选该程序已保存的选择，比对路径不区分大小写；选择后的请求、成功与失败的通知（用 `resolve` 给出结果）；不支持指定单块显卡的 Windows 10 只有前三项。模拟快照不写注册表；真实读写由采集层测试在临时注册表项中验证。",
+  "window": [1100, 760],
+  "steps": [
+    {"control":{"page":"processes","view":"list","details":"closed","motion":"off","preference":{"processSort":{"key":"cpu","desc":true}},"sample":{"set":{"/processes":[{"pid":10001,"createTime":100,"name":"Editor.exe","path":"C:/Program Files/Contoso/Editor.exe","cpu":3,"workingSet":10485760},{"pid":10002,"createTime":200,"name":"Player.exe","path":"C:/Program Files/Contoso/Player.exe","cpu":2,"workingSet":10485760},{"pid":10003,"createTime":300,"name":"Player.exe","path":"C:/Program Files/Contoso/Player.exe","ppid":10002,"cpu":1,"workingSet":10485760},{"pid":10004,"createTime":400,"name":"Guard.exe","cpu":0.5,"workingSet":10485760}],"/hardware/gpus":[{"info":{"id":"7000","name":"Intel(R) UHD Graphics","dedicatedTotal":134217728,"sharedTotal":17179869184,"engines":["3D","Copy","Video Encode","Video Decode"],"intelIntegrated":true,"preferenceKey":"8086&A788&C1017AA"},"util":6,"engines":[6,0,0,0],"dedicatedUsed":33554432,"sharedUsed":536870912}]}},"pointerOutside":true}},
+    {"control":{"resolve":{"command":"gpu_preferences","cache":"gpuPreferences","ok":true,"value":{"specific":true,"programs":[{"program":"C:/PROGRAM FILES/CONTOSO/PLAYER.EXE","choice":{"adapter":"10DE&28E0&C1017AA"}}]}}}},
+    {"control":{"rowMenu":0},"inspect":"menu","label":"one-card","expect":{"state.items.5":"优先级与核心","state.items.6":"高级"}},
+    {"control":{"keys":["escape"]}},
+    {"control":{"sample":{"set":{"/processes":[{"pid":10001,"createTime":100,"name":"Editor.exe","path":"C:/Program Files/Contoso/Editor.exe","cpu":3,"workingSet":10485760},{"pid":10002,"createTime":200,"name":"Player.exe","path":"C:/Program Files/Contoso/Player.exe","cpu":2,"workingSet":10485760},{"pid":10003,"createTime":300,"name":"Player.exe","path":"C:/Program Files/Contoso/Player.exe","ppid":10002,"cpu":1,"workingSet":10485760},{"pid":10004,"createTime":400,"name":"Guard.exe","cpu":0.5,"workingSet":10485760}],"/hardware/gpus":[{"info":{"id":"7000","name":"Intel(R) UHD Graphics","dedicatedTotal":134217728,"sharedTotal":17179869184,"engines":["3D","Copy","Video Encode","Video Decode"],"intelIntegrated":true,"preferenceKey":"8086&A788&C1017AA"},"util":6,"engines":[6,0,0,0],"dedicatedUsed":33554432,"sharedUsed":536870912},{"info":{"id":"7001","name":"NVIDIA GeForce RTX 4060 Laptop GPU","dedicatedTotal":8589934592,"sharedTotal":17179869184,"engines":["3D","Copy","Video Encode","Video Decode"],"intelIntegrated":false,"preferenceKey":"10DE&28E0&C1017AA"},"util":14,"engines":[14,0,0,0],"dedicatedUsed":2147483648,"sharedUsed":536870912}]}},"pointerOutside":true}},
+    {"control":{"rowMenu":0},"inspect":"menu","label":"two-cards","expect":{"state.items.5":"优先级与核心","state.items.6":"首选显卡","state.items.7":"高级"}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"undecided","expect":{"state.submenuItems.length":6,"state.submenuItems.0.label":"由 Windows 决定","state.submenuItems.0.checked":true,"state.submenuItems.1.label":"节能","state.submenuItems.2.label":"高性能","state.submenuItems.4.label":"Intel(R) UHD Graphics","state.submenuItems.5.label":"NVIDIA GeForce RTX 4060 Laptop GPU","state.submenuItems.5.checked":false},"capture":"undecided"},
+    {"control":{"keys":["down","down","down","enter"]},"inspect":"layout","label":"chosen","expect":{"skippedRequest.command":"set_gpu_preference","skippedRequest.args.programs.0":"C:/Program Files/Contoso/Editor.exe","skippedRequest.args.choice.adapter":"8086&A788&C1017AA"}},
+    {"control":{"resolve":{"command":"set_gpu_preference","cache":"gpuPreferences","args":{"programs":["C:/Program Files/Contoso/Editor.exe"],"choice":{"adapter":"8086&A788&C1017AA"},"name":"Editor.exe","display":"Intel(R) UHD Graphics"},"ok":true,"value":{"specific":true,"programs":[{"program":"C:/PROGRAM FILES/CONTOSO/PLAYER.EXE","choice":{"adapter":"10DE&28E0&C1017AA"}},{"program":"C:/Program Files/Contoso/Editor.exe","choice":{"adapter":"8086&A788&C1017AA"}}]}}},"wait":300,"inspect":"layout","label":"done","expect":{"toasts.0":"Editor.exe 的首选显卡已设为“Intel(R) UHD Graphics”，下次启动该程序时生效。"},"capture":"done"},
+    {"control":{"rowMenu":0}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"kept","expect":{"state.submenuItems.0.checked":false,"state.submenuItems.4.checked":true},"capture":"kept"},
+    {"control":{"keys":["escape","escape"]}},
+    {"control":{"rowMenu":1}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"other-case","expect":{"state.submenuItems.5.checked":true}},
+    {"control":{"keys":["escape","escape"]}},
+    {"control":{"rowMenu":3},"inspect":"menu","label":"no-path","expect":{"state.items.6":"首选显卡"}},
+    {"control":{"keys":["escape"]}},
+    {"control":{"resolve":{"command":"gpu_preferences","cache":"gpuPreferences","ok":true,"value":{"specific":false,"programs":[]}}}},
+    {"control":{"theme":"light","rowMenu":0}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"windows-10","expect":{"state.submenuItems.length":3},"capture":"windows-10-light"},
+    {"control":{"keys":["escape","escape"]},"wait":5500},
+    {"control":{"resolve":{"command":"set_gpu_preference","cache":"gpuPreferences","args":{"programs":["C:/Program Files/Contoso/Editor.exe"],"choice":"automatic","name":"Editor.exe","display":"由 Windows 决定"},"ok":false,"value":{"kind":"accessDenied"}}},"wait":300,"inspect":"layout","label":"failed","expect":{"toasts.0":"无法更改 Editor.exe 的首选显卡。Windows 拒绝更改该设置。"},"capture":"failed"}
+  ]
+}

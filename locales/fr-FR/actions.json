@@ -57,6 +57,13 @@
     },
     "done": "La priorité de {name} a été définie sur {priority}."
   },
+  "gpuPreference": {
+    "done": "Le GPU préféré de {name} est désormais « {card} ». Ce choix s’appliquera au prochain démarrage du programme.",
+    "failed": "Impossible de modifier le GPU préféré de {name}. {error}",
+    "error": {
+      "accessDenied": "Windows a refusé l’accès à ce paramètre."
+    }
+  },
   "ioPriority": {
     "failed": "Impossible de modifier la priorité d’I/O de {name}. {error}",
     "partial": {

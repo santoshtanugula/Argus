@@ -271,6 +271,17 @@ pub fn registered_debugger() -> Option<String> {
     app_commands::registered_debugger()
 }
 
+pub fn gpu_preferences() -> argus_core::gpu_preference::GpuPreferences {
+    app_commands::gpu_preferences()
+}
+
+pub fn set_gpu_preference(
+    programs: &[String],
+    choice: &argus_core::gpu_preference::GpuChoice,
+) -> Result<argus_core::gpu_preference::GpuPreferences, crate::app_command::HostActionError> {
+    app_commands::set_gpu_preference(programs, choice).map_err(Into::into)
+}
+
 pub fn debug_process(
     state: &AppState,
     pid: u32,

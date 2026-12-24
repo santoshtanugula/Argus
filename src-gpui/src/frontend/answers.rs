@@ -34,6 +34,8 @@ pub(in crate::frontend) enum Answer {
     DesktopShell,
     /// The registered just-in-time debugger, if any.
     Debugger,
+    /// Which graphics card each program is to use.
+    GpuPreferences,
     RuleStats,
     HistoryUsage,
     HistoryRange,
@@ -66,7 +68,7 @@ pub(in crate::frontend) enum Answer {
 }
 
 /// The answers without a parameter, each with its name.
-const NAMED: [(Answer, &str); 28] = [
+const NAMED: [(Answer, &str); 29] = [
     (Answer::SmuSample, "smuSample"),
     (Answer::Inspector, "inspector"),
     (Answer::Settings, "settings"),
@@ -83,6 +85,7 @@ const NAMED: [(Answer, &str); 28] = [
     (Answer::Lockers, "lockers"),
     (Answer::DesktopShell, "desktopShell"),
     (Answer::Debugger, "debugger"),
+    (Answer::GpuPreferences, "gpuPreferences"),
     (Answer::RuleStats, "ruleStats"),
     (Answer::HistoryUsage, "historyUsage"),
     (Answer::HistoryRange, "historyRange"),

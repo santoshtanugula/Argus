@@ -51,6 +51,13 @@
     },
     "done": "{name} işleminin önceliği “{priority}” olarak ayarlandı."
   },
+  "gpuPreference": {
+    "done": "{name} için tercih edilen GPU “{card}” olarak ayarlandı. Program bir sonraki açılışında bunu kullanır.",
+    "failed": "{name} için tercih edilen GPU değiştirilemedi. {error}",
+    "error": {
+      "accessDenied": "Windows bu ayara erişimi reddetti."
+    }
+  },
   "ioPriority": {
     "failed": "{name} işleminin I/O önceliği değiştirilemedi. {error}",
     "partial": {

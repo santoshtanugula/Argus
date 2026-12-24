@@ -58,6 +58,7 @@ pub(in crate::frontend) fn polled(command: &str) -> bool {
         command,
         "desktop_shell"
             | "registered_debugger"
+            | "gpu_preferences"
             | "list_services"
             | "list_startup"
             | "list_connections"
@@ -1008,6 +1009,14 @@ impl Desktop {
                     window,
                     cx,
                 );
+                // Windows's own page changes these too.
+                self.request(
+                    AppCommand::GpuPreferences,
+                    Some(Answer::GpuPreferences),
+                    RequestMeta::default(),
+                    window,
+                    cx,
+                );
             }
             Page::Services => self.request(
                 AppCommand::ListServices,
@@ -1573,8 +1582,11 @@ impl Desktop {
                     cx,
                 ),
                 other => {
+                    // Its reply is what the menu then checks.
+                    let kept = matches!(other, UiCommand::SetGpuPreference { .. })
+                        .then_some(Answer::GpuPreferences);
                     let (cmd, meta) = other.into_request();
-                    self.request(cmd, None, meta, window, cx);
+                    self.request(cmd, kept, meta, window, cx);
                 }
             },
             FrontendAction::TaskbarFormat(format) => self.choose_format(format, window, cx),

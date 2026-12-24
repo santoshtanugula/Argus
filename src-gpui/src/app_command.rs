@@ -24,6 +24,7 @@ use argus_core::app_windows::WindowAction;
 use argus_core::connections::Connection;
 use argus_core::details::ProcessDetails;
 use argus_core::filelock::LockReport;
+use argus_core::gpu_preference::{GpuChoice, GpuPreferences};
 use argus_core::hardware::disk_details::DiskDetails;
 use argus_core::history;
 use argus_core::rules::{ProcessRule, RuleStats};
@@ -612,6 +613,13 @@ pub enum AppCommand {
         create_time: i64,
     },
     RegisteredDebugger,
+    GpuPreferences,
+    /// Which graphics card `programs` (paths, or `Family!AppId`) use from
+    /// their next start.
+    SetGpuPreference {
+        programs: Vec<String>,
+        choice: GpuChoice,
+    },
     DebugProcess {
         pid: u32,
         create_time: i64,
@@ -937,6 +945,7 @@ pub enum AppReply {
     SmuTableSample(Box<argus_core::hardware::SmuTableSample>),
     Text(String),
     OptionalText(Option<String>),
+    GpuPreferences(GpuPreferences),
     Settings(SettingsView),
     PrivilegedServiceStatus(ServiceStatus),
     AdministratorStatus(argus_service::admin::Status),
@@ -985,6 +994,9 @@ impl AppReply {
             Self::SmuTableSample(v) => serde_json::to_value(v).expect("serializable sample"),
             Self::Text(v) | Self::SensorDriverForeign(v) => Value::String(v),
             Self::OptionalText(v) => serde_json::to_value(v).expect("serializable optional text"),
+            Self::GpuPreferences(v) => {
+                serde_json::to_value(v).expect("serializable GPU preferences")
+            }
             Self::Settings(v) => serde_json::to_value(v).expect("serializable settings view"),
             Self::PrivilegedServiceStatus(v) => {
                 serde_json::to_value(v).expect("serializable service status")
@@ -1067,6 +1079,9 @@ impl AppReply {
                 .map_err(|_| decode_err()),
             "create_dump" => serde_json::from_value(value)
                 .map(Self::Text)
+                .map_err(|_| decode_err()),
+            "gpu_preferences" | "set_gpu_preference" => serde_json::from_value(value)
+                .map(Self::GpuPreferences)
                 .map_err(|_| decode_err()),
             "registered_debugger" | "pick_path" => serde_json::from_value(value)
                 .map(Self::OptionalText)
@@ -1198,6 +1213,8 @@ impl AppCommand {
             Self::KillProcess { .. } => "kill_process",
             Self::CreateDump { .. } => "create_dump",
             Self::RegisteredDebugger => "registered_debugger",
+            Self::GpuPreferences => "gpu_preferences",
+            Self::SetGpuPreference { .. } => "set_gpu_preference",
             Self::DebugProcess { .. } => "debug_process",
             Self::ControlProcessWindow { .. } => "control_process_window",
             Self::RevealInExplorer { .. } => "reveal_in_explorer",
@@ -1335,6 +1352,14 @@ pub enum UiCommand {
     RevealInExplorer {
         path: String,
     },
+    SetGpuPreference {
+        programs: Vec<String>,
+        choice: GpuChoice,
+        /// What the notice calls the programs.
+        name: String,
+        /// What it calls the graphics card, as the menu did.
+        card: String,
+    },
     CloseConnection {
         local_address: String,
         local_port: u16,
@@ -1403,6 +1428,19 @@ impl UiCommand {
             Self::RevealInExplorer { path } => (
                 AppCommand::RevealInExplorer { path },
                 RequestMeta::default(),
+            ),
+            Self::SetGpuPreference {
+                programs,
+                choice,
+                name,
+                card,
+            } => (
+                AppCommand::SetGpuPreference { programs, choice },
+                RequestMeta {
+                    target_name: Some(name),
+                    display: Some(card),
+                    ..Default::default()
+                },
             ),
             Self::CloseConnection {
                 local_address,
@@ -1482,6 +1520,7 @@ impl AppCommand {
             self,
             Self::DesktopShell
                 | Self::RegisteredDebugger
+                | Self::GpuPreferences
                 | Self::ListServices
                 | Self::ListStartup
                 | Self::ListConnections
@@ -1636,6 +1675,9 @@ impl AppCommand {
             Self::InspectProcess(request) => json!({ "request": request }),
             Self::DiskDetails { index } => json!({ "index": index }),
             Self::RevealInExplorer { path } => json!({ "path": path }),
+            Self::SetGpuPreference { programs, choice } => {
+                json!({ "programs": programs, "choice": choice })
+            }
             Self::SetAdministratorMode {
                 enabled,
                 defer,
@@ -1776,6 +1818,11 @@ impl AppCommand {
                 create_time: arg_or_default(args, "createTime"),
             },
             "registered_debugger" => Self::RegisteredDebugger,
+            "gpu_preferences" => Self::GpuPreferences,
+            "set_gpu_preference" => Self::SetGpuPreference {
+                programs: arg(args, "programs")?,
+                choice: arg(args, "choice")?,
+            },
             "control_process_window" => Self::ControlProcessWindow {
                 pid: arg_or_default(args, "pid"),
                 create_time: arg_or_default(args, "createTime"),

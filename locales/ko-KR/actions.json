@@ -33,6 +33,13 @@
     "partial": "프로세스 {count}개의 우선 순위를 변경했습니다. {failed}개는 액세스가 거부되었거나 이미 종료되었습니다.",
     "done": "‘{name}’ 프로세스의 우선 순위를 ‘{priority}’ 단계로 설정했습니다."
   },
+  "gpuPreference": {
+    "done": "‘{name}’의 기본 설정 GPU를 ‘{card}’(으)로 설정했습니다. 다음에 프로그램을 시작할 때 적용됩니다.",
+    "failed": "‘{name}’의 기본 설정 GPU를 변경하지 못했습니다. {error}",
+    "error": {
+      "accessDenied": "Windows에서 이 설정에 대한 액세스를 거부했습니다."
+    }
+  },
   "ioPriority": {
     "failed": "‘{name}’ 프로세스의 I/O 우선 순위를 변경하지 못했습니다. {error}",
     "partial": "프로세스 {count}개의 I/O 우선 순위를 변경했습니다. 변경하지 못한 프로세스: {failed}개 ({error})",

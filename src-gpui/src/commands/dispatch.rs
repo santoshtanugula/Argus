@@ -180,6 +180,10 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         AppCommand::RegisteredDebugger => {
             Ok(AppReply::OptionalText(commands::registered_debugger()))
         }
+        AppCommand::GpuPreferences => Ok(AppReply::GpuPreferences(commands::gpu_preferences())),
+        AppCommand::SetGpuPreference { programs, choice } => Ok(AppReply::GpuPreferences(
+            commands::set_gpu_preference(&programs, &choice)?,
+        )),
         AppCommand::DebugProcess { pid, create_time } => {
             commands::debug_process(app, pid, create_time)?;
             Ok(AppReply::Unit)

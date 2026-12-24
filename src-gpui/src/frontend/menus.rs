@@ -2,6 +2,7 @@
 use super::cores::CoreItem;
 use super::*;
 
+mod gpu;
 mod tabs;
 
 /// Menu row height, padding, and gap between icon, label, and hint.
@@ -1748,6 +1749,7 @@ impl Desktop {
             identity_ready,
             cores.as_ref(),
         ));
+        items.extend(self.gpu_item(&members, &row.title));
         let mut advanced = Vec::new();
         if !group && primary.create_time.0 > 0 {
             advanced.push(

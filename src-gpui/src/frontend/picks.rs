@@ -285,6 +285,7 @@ impl Desktop {
             identity_ready,
             cores.as_ref(),
         ));
+        items.extend(self.gpu_item(&members, args["name"].as_str().unwrap_or_default()));
         items.push(MenuItem::separator());
         let lines = |text: &dyn Fn(&Row) -> Option<String>| Self::picked_lines(&rows, text);
         let copy = |name: &str, value: String, what: &'static str| {

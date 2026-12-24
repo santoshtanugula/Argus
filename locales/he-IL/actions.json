@@ -57,6 +57,13 @@
     },
     "done": "העדיפות של {name} הוגדרה ל-\"{priority}\"."
   },
+  "gpuPreference": {
+    "done": "ה-GPU המועדף של {name} הוגדר ל-\"{card}\". ההגדרה תחול בהפעלה הבאה של התוכנית.",
+    "failed": "לא ניתן היה לשנות את ה-GPU המועדף של {name}. {error}",
+    "error": {
+      "accessDenied": "Windows דחתה את הגישה להגדרה זו."
+    }
+  },
   "ioPriority": {
     "failed": "לא ניתן היה לשנות את עדיפות ה-I/O של {name}. {error}",
     "partial": {

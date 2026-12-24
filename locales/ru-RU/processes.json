@@ -453,6 +453,11 @@
     "high": "Высокое",
     "veryHigh": "Очень высокое"
   },
+  "gpuPreference": {
+    "automatic": "На усмотрение Windows",
+    "powerSaving": "Энергосбережение",
+    "highPerformance": "Высокая производительность"
+  },
   "menu": {
     "endAll": {
       "one": "Завершить {count} процесс",
@@ -462,6 +467,7 @@
     },
     "setPriority": "Задать приоритет",
     "priorityAndCores": "Приоритет и ядра",
+    "preferredGpu": "Предпочитаемый GPU",
     "ioPriority": "Приоритет I/O",
     "memoryPriority": "Приоритет памяти",
     "cores": "Ядра CPU",

@@ -459,6 +459,11 @@
     "high": "مرتفع",
     "veryHigh": "مرتفع جدًا"
   },
+  "gpuPreference": {
+    "automatic": "ترك القرار لـ Windows",
+    "powerSaving": "توفير الطاقة",
+    "highPerformance": "أداء عالٍ"
+  },
   "menu": {
     "endAll": {
       "zero": "لا عمليات لإنهائها",
@@ -470,6 +475,7 @@
     },
     "setPriority": "تعيين الأولوية",
     "priorityAndCores": "الأولوية والأنوية",
+    "preferredGpu": "GPU المفضّل",
     "ioPriority": "أولوية I/O",
     "memoryPriority": "أولوية الذاكرة",
     "cores": "أنوية CPU",

@@ -45,6 +45,13 @@
     },
     "done": "{name} の優先度を「{priority}」に設定しました。"
   },
+  "gpuPreference": {
+    "done": "{name} の優先する GPU を「{card}」に設定しました。次回のプログラム起動時から適用されます。",
+    "failed": "{name} の優先する GPU を変更できませんでした。{error}",
+    "error": {
+      "accessDenied": "Windows によりこの設定へのアクセスが拒否されました。"
+    }
+  },
   "ioPriority": {
     "failed": "{name} の I/O 優先度を変更できませんでした。{error}",
     "partial": {

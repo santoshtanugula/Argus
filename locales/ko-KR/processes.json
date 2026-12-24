@@ -438,10 +438,16 @@
     "high": "높음",
     "veryHigh": "매우 높음"
   },
+  "gpuPreference": {
+    "automatic": "Windows에서 결정",
+    "powerSaving": "절전",
+    "highPerformance": "고성능"
+  },
   "menu": {
     "endAll": "프로세스 {count}개 모두 끝내기",
     "setPriority": "우선 순위 설정",
     "priorityAndCores": "우선 순위 및 코어",
+    "preferredGpu": "기본 설정 GPU",
     "ioPriority": "I/O 우선 순위",
     "memoryPriority": "메모리 우선 순위",
     "cores": "CPU 코어",
