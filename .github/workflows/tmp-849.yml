@@ -1,0 +1,58 @@
+name: tmp-849
+on: { push: { branches: [tmp/ci-849] } }
+permissions: { contents: read }
+env: { CARGO_TERM_COLOR: never }
+jobs:
+  rust:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version-file: .node-version }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with: { version: 12.30.1, cache: true }
+      - run: rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy --no-self-update && rustup default stable-x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+      - run: pnpm install --frozen-lockfile
+      - run: cargo fmt --all --check
+        if: always()
+      - run: cargo test -p argus --lib --locked
+        if: always()
+  ui:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ours, steps: history-compare }
+          - { name: main, ref: 214d10c, steps: history-compare }
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { fetch-depth: 0 }
+      - if: matrix.ref
+        run: |
+          cp tools/window-probe/steps/history-compare.json /tmp/steps.json
+          git checkout -f ${{ matrix.ref }}
+          cp /tmp/steps.json tools/window-probe/steps/history-compare.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version-file: .node-version }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with: { version: 12.30.1, cache: true }
+      - run: rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy --no-self-update && rustup default stable-x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+      - run: pnpm install --frozen-lockfile
+      - shell: pwsh
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { "unchanged: $_" }
+          exit 0
+      - run: cargo build --locked -p argus --bin argus && cargo build --locked --release -p argus-window-probe --features capture
+      - run: node scripts/ui-steps.mjs ${{ matrix.steps }} --skip-recordings --parity-tolerance 2
+      - if: always()
+        run: |
+          find target/native-validation -name '*.png' -path '*compare*' | while read -r f; do echo "@@FILE $f"; base64 -w 3000 "$f"; echo "@@END"; done
+          node -e 'const fs=require("fs");const walk=(v)=>{if(v&&typeof v=="object")for(const [k,x] of Object.entries(v)){if(k=="lastCopy"&&x)console.log("@@COPY "+JSON.stringify(x));walk(x)}};for(const f of fs.globSync("target/native-validation/**/results.json"))walk(JSON.parse(fs.readFileSync(f)))'
