@@ -4,12 +4,18 @@ permissions: { contents: read }
 env: { CARGO_TERM_COLOR: never }
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ref: '', steps: history-order-held process-order-held process-selection file-lock-layout hardware-support table-csv }
+          - { ref: 96e4fb65a419dd0ecd2be22035bba2c7ff62efea, steps: file-lock-layout hardware-support table-csv }
     runs-on: windows-latest
     timeout-minutes: 120
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, ref: '${{ matrix.ref }}' }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with: { node-version-file: .node-version }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -22,4 +28,4 @@ jobs:
           try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { "unchanged: $_" }
           exit 0
       - run: cargo build --locked -p argus --bin argus && cargo build --locked --release -p argus-window-probe --features capture
-      - run: node scripts/ui-steps.mjs --skip-recordings --parity-tolerance 2
+      - run: node scripts/ui-steps.mjs ${{ matrix.steps }} --skip-recordings --parity-tolerance 2
