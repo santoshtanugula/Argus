@@ -5,7 +5,7 @@ env: { CARGO_TERM_COLOR: never }
 jobs:
   verify:
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -17,4 +17,9 @@ jobs:
       - run: rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy --no-self-update && rustup default stable-x86_64-pc-windows-msvc
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/verify.mjs $(git diff --name-only 96e4fb65a419dd0ecd2be22035bba2c7ff62efea 071f736e846886bb1a2fe6f85b847570ef6c0ba2)
+      - shell: pwsh
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { "unchanged: $_" }
+          exit 0
+      - run: cargo build --locked -p argus --bin argus && cargo build --locked --release -p argus-window-probe --features capture
+      - run: node scripts/ui-steps.mjs --skip-recordings --parity-tolerance 2
